@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nalriva</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Nunito',sans-serif;overflow:hidden;background:#f8fafb}
+.page{display:none;height:100%;overflow-y:auto}
+.page.active{display:flex;flex-direction:column}
+.bg-main{background:linear-gradient(135deg,#f8fafb 0%,#f0f4f9 100%)}
+.bg-home{background:linear-gradient(135deg,#f0f4f9 0%,#e8f1f8 100%)}
+.bg-topic{background:linear-gradient(135deg,#f5f3ff 0%,#ede9fe 100%)}
+.bg-material{background:#f8fafb}
+.bg-task{background:linear-gradient(135deg,#f5f7fa 0%,#eef2f7 100%)}
+.bg-result{background:linear-gradient(135deg,#f0f4f9 0%,#e8f1f8 100%)}
+.card{background:#fff;border-radius:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);border:1px solid #f0f2f5}
+.btn{padding:13px 28px;border-radius:0.85rem;font-weight:600;font-size:1rem;border:none;cursor:pointer;transition:all .25s cubic-bezier(0.4,0,0.2,1);display:inline-flex;align-items:center;gap:8px;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,0.05)}
+.btn:active{transform:scale(0.98)}
+.btn:disabled{opacity:0.6;cursor:not-allowed}
+.btn-primary{background:#4f46e5;color:#fff}
+.btn-primary:hover:not(:disabled){background:#4338ca;box-shadow:0 4px 14px rgba(79,70,229,0.25)}
+.btn-green{background:#10b981;color:#fff}
+.btn-green:hover:not(:disabled){background:#059669;box-shadow:0 4px 14px rgba(16,185,129,0.25)}
+.btn-outline{background:#fff;color:#6b7280;border:2px solid #d1d5db}
+.btn-outline:hover:not(:disabled){background:#f9fafb;border-color:#9ca3af}
+.opt-btn{width:100%;padding:14px 16px;border-radius:0.85rem;border:2px solid #e5e8eb;background:#fff;font-size:0.98rem;font-weight:500;cursor:pointer;transition:all .25s;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.opt-btn:hover:not(:disabled){border-color:#4f46e5;background:#f0f4ff;box-shadow:0 2px 6px rgba(79,70,229,0.12)}
+.opt-btn:disabled{cursor:not-allowed}
+.opt-btn.correct{border-color:#10b981;background:#ecfdf5;animation:pop .3s;box-shadow:0 2px 6px rgba(16,185,129,0.12)}
+.opt-btn.wrong{border-color:#ef4444;background:#fef2f2;animation:shake .4s;box-shadow:0 2px 6px rgba(239,68,68,0.12)}
+.input-field{width:100%;padding:12px 14px;border-radius:0.85rem;border:2px solid #e5e8eb;font-size:1rem;font-family:'Nunito',sans-serif;font-weight:500;outline:none;transition:all .25s;background:#fff}
+.input-field:focus{border-color:#4f46e5;background:#f0f4ff;box-shadow:0 0 0 3px rgba(79,70,229,0.08)}
+select.input-field{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%234f46e5'/%3E%3C/svg%3E") no-repeat right 12px center #fff;background-size:12px;padding-right:36px}
+.timer-box{background:#4f46e5;color:#fff;padding:14px 16px;border-radius:0.85rem;font-weight:600;font-size:0.95rem;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(79,70,229,0.15)}
+.timer-bar{height:4px;border-radius:2px;background:rgba(79,70,229,0.15);overflow:hidden;margin-top:8px}
+.timer-fill{height:100%;background:#10b981;border-radius:2px;transition:width 1s linear}
+.progress-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#d1d5db;transition:all .3s}
+.dot.done{background:#10b981}
+.dot.current{background:#4f46e5;transform:scale(1.5);box-shadow:0 2px 6px rgba(79,70,229,0.25)}
+.emoji-big{font-size:3.5rem;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.08))}
+.material-section{margin-bottom:18px;padding:16px;background:#f9fafb;border-radius:0.85rem;border-left:4px solid #4f46e5;transition:all .25s}
+.material-section:hover{background:#f3f4f8}
+.material-section h4{color:#1f2937;font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.material-section p{color:#6b7280;line-height:1.6;font-size:0.95rem}
+.material-section ul{color:#6b7280;margin-left:20px;line-height:1.7;font-size:0.95rem}
+.material-section ul li{margin-bottom:6px}
+.topic-card{width:100%;padding:16px 18px;border-radius:1rem;border:2px solid #e5e8eb;background:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:all .22s;text-align:left;display:flex;align-items:center;gap:14px;box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+.topic-card:hover{border-color:#4f46e5;background:#f0f4ff;box-shadow:0 3px 10px rgba(79,70,229,0.13);transform:translateY(-1px)}
+.topic-card:active{transform:scale(0.99)}
+.topic-card .topic-icon{width:44px;height:44px;border-radius:0.65rem;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.topic-card .topic-meta{font-size:0.8rem;font-weight:500;color:#9ca3af;margin-top:2px}
+/* Ilustrasi sudut */
+.sudut-pill{padding:5px 11px;border-radius:6px;border:1.5px solid #d1d5db;background:#fff;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all .18s}
+.sudut-pill:hover{filter:brightness(0.95)}
+/* Ilustrasi sudut suplemen & komplemen */
+.sk-pill{padding:6px 13px;border-radius:8px;border:2px solid #d1d5db;background:#fff;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all .2s}
+.sk-pill:hover{filter:brightness(0.95);transform:translateY(-1px)}
+.sk-pill.active-pill{box-shadow:0 2px 8px rgba(0,0,0,0.12)}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .4s ease}
+.slide-up{animation:slideUp .35s ease both}
+@media(max-width:480px){
+  .btn{padding:11px 20px;font-size:0.95rem}
+  .card{padding:20px!important}
+  .emoji-big{font-size:3rem}
+  .topic-card{padding:13px 14px}
+  .topic-card .topic-icon{width:38px;height:38px;font-size:1.2rem}
+}
+  </style>
+</head>
+<body class="h-full">
+
+<!-- LOGIN -->
+<div id="page-login" class="page active bg-main">
+  <div class="flex-1 flex items-center justify-center p-4">
+    <div class="card p-8 md:p-10 w-full max-w-md fade-in">
+      <div class="text-center mb-6">
+        <div class="emoji-big mb-3">🧠</div>
+        <h1 class="text-3xl font-bold text-gray-900">Nalriva</h1>
+        <p class="text-gray-500 font-medium mt-1" style="font-size:0.95rem">Belajar dengan Nalar, Memahami dengan Mudah</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap</label>
+          <input id="inp-name" type="text" class="input-field" placeholder="Masukkan namamu...">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Kelas</label>
+          <select id="inp-class" class="input-field">
+            <option value="">-- Pilih Kelas --</option>
+          </select>
+        </div>
+        <div id="login-error" class="text-red-500 text-sm font-semibold text-center" style="display:none"></div>
+        <button id="btn-login" class="btn btn-primary w-full mt-3">
+          <i data-lucide="log-in" style="width:18px;height:18px"></i> Masuk
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page bg-home">
+  <div class="flex-1 flex items-center justify-center p-4">
+    <div class="card p-8 md:p-10 w-full max-w-md text-center fade-in">
+      <div class="emoji-big mb-4">👋</div>
+      <h2 id="greet-text" class="text-2xl font-bold text-gray-900 mb-2"></h2>
+      <p class="text-gray-600 font-medium mb-8">Pilih materi yang ingin kamu pelajari hari ini!</p>
+      <div class="space-y-3">
+        <button id="btn-start" class="btn btn-green w-full">
+          <i data-lucide="layout-grid" style="width:20px;height:20px"></i> Pilih Materi
+        </button>
+        <button id="btn-logout" class="btn btn-outline w-full">
+          <i data-lucide="log-out" style="width:18px;height:18px"></i> Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPIC -->
+<div id="page-topic" class="page bg-topic">
+  <div class="flex-1 flex flex-col p-4">
+    <div class="w-full max-w-lg mx-auto flex-1 overflow-y-auto pb-4">
+      <div class="mb-5 mt-2">
+        <h2 class="text-2xl font-bold text-gray-900 mb-1">📖 Pilih Materi</h2>
+        <p id="topic-class-label" class="text-indigo-600 text-sm font-semibold"></p>
+      </div>
+      <div id="topic-list" class="space-y-3 fade-in"></div>
+    </div>
+    <div class="w-full max-w-lg mx-auto flex-shrink-0 pt-3">
+      <button id="btn-back-topic" class="btn btn-outline w-full">
+        <i data-lucide="arrow-left" style="width:18px;height:18px"></i> Kembali ke Beranda
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MATERIAL -->
+<div id="page-material" class="page bg-material">
+  <div class="flex-1 flex flex-col p-4">
+    <div class="w-full max-w-2xl mx-auto flex-1 overflow-y-auto pb-4">
+      <div class="mb-4">
+        <h2 class="text-2xl font-bold text-gray-900 mb-1">📚 Materi Pembelajaran</h2>
+        <p id="material-label" class="text-gray-500 text-sm font-medium"></p>
+      </div>
+      <div class="card p-6 md:p-8 fade-in" id="material-content"></div>
+    </div>
+    <div class="w-full max-w-2xl mx-auto flex gap-3 flex-shrink-0 pt-3">
+      <button id="btn-back-material" class="btn btn-outline flex-1">
+        <i data-lucide="arrow-left" style="width:18px;height:18px"></i> Kembali
+      </button>
+      <button id="btn-start-task" class="btn btn-green flex-1">
+        <i data-lucide="play-circle" style="width:18px;height:18px"></i> Mulai Soal
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TASK -->
+<div id="page-task" class="page bg-task">
+  <div class="flex-1 flex flex-col p-4" style="max-height:100%">
+    <div class="w-full max-w-lg mx-auto mb-4" style="flex-shrink:0">
+      <div class="timer-box">
+        <i data-lucide="clock" style="width:18px;height:18px"></i>
+        <span id="timer-text">15:00</span>
+        <span id="task-topic-label" class="ml-auto text-xs font-medium opacity-80 truncate" style="max-width:150px"></span>
+      </div>
+      <div class="timer-bar"><div id="timer-fill" class="timer-fill" style="width:100%"></div></div>
+      <div class="flex justify-between items-center mt-3 text-xs font-semibold text-gray-600">
+        <span id="q-counter">Soal 1/10</span>
+        <span id="q-score-live" class="text-indigo-600"></span>
+      </div>
+      <div id="progress-dots" class="progress-dots mt-2"></div>
+    </div>
+    <div class="flex-1 flex items-center justify-center overflow-y-auto" style="min-height:0">
+      <div class="card p-6 md:p-8 w-full max-w-lg fade-in" id="q-card">
+        <p id="q-number" class="text-xs font-bold mb-2 text-indigo-500"></p>
+        <h3 id="q-text" class="text-lg font-bold text-gray-900 mb-5 leading-relaxed"></h3>
+        <div id="q-options" class="space-y-3"></div>
+        <div id="q-input-wrap" style="display:none">
+          <input id="q-input" type="text" class="input-field" placeholder="Ketik jawabanmu...">
+          <button id="q-submit" class="btn btn-primary w-full mt-3">Jawab</button>
+        </div>
+        <div id="q-feedback" class="text-center font-bold mt-4" style="display:none;font-size:1.1rem"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="page-result" class="page bg-result">
+  <div class="flex-1 flex items-center justify-center p-4">
+    <div class="card p-8 md:p-10 w-full max-w-md text-center fade-in">
+      <div id="result-emoji" class="emoji-big mb-3"></div>
+      <h2 class="text-2xl font-bold text-gray-900 mb-1">Hasil Tugasmu</h2>
+      <p id="result-name" class="text-gray-600 font-medium mb-1"></p>
+      <p id="result-topic" class="text-indigo-500 text-sm font-semibold mb-5"></p>
+      <div class="rounded-lg p-5 mb-5" style="background:#4f46e5;color:#fff">
+        <p class="text-5xl font-bold" id="result-score">0</p>
+        <p class="text-white/80 font-medium text-sm mt-1">SKOR</p>
+      </div>
+      <div class="flex gap-4 justify-center mb-6">
+        <div class="text-center">
+          <p class="text-2xl font-bold text-emerald-600" id="result-correct">0</p>
+          <p class="text-xs font-medium text-gray-500">Benar</p>
+        </div>
+        <div class="text-center">
+          <p class="text-2xl font-bold text-red-500" id="result-wrong">0</p>
+          <p class="text-xs font-medium text-gray-500">Salah</p>
+        </div>
+      </div>
+      <p id="result-msg" class="text-gray-700 font-medium mb-6 italic"></p>
+      <div id="result-status" class="text-sm text-gray-500 mb-5" style="display:none"></div>
+      <div class="space-y-3">
+        <button id="btn-retry" class="btn btn-primary w-full">
+          <i data-lucide="rotate-ccw" style="width:18px;height:18px"></i> Ulangi Materi Ini
+        </button>
+        <button id="btn-other-topic" class="btn btn-green w-full">
+          <i data-lucide="layout-grid" style="width:18px;height:18px"></i> Pilih Materi Lain
+        </button>
+        <button id="btn-home" class="btn btn-outline w-full">
+          <i data-lucide="home" style="width:18px;height:18px"></i> Beranda
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====================================================
+// KONFIGURASI
+// ====================================================
+const GOOGLE_FORM_URL = 'https://script.google.com/macros/s/AKfycbycXPLxy8jgSF_DSYkIB0tXGVeCctGsEK6XpziEBG8T-4-F-h0iZCZ0iOZYb6DVH-yY/exec';
+
+// ====================================================
+// DAFTAR KELAS
+// ====================================================
+[7, 8, 9].forEach(g => {
+  'ABCDEFGHI'.split('').forEach(l => {
+    const o = document.createElement('option');
+    o.value = g + l;
+    o.textContent = 'Kelas ' + g + l;
+    document.getElementById('inp-class').appendChild(o);
+  });
+});
+
+// ====================================================
+// ILUSTRASI INTERAKTIF SUDUT (materi 1)
+// ====================================================
+function buatIlustrasiSudut() {
+  return `
+<div style="margin-top:18px;padding:16px;background:#f0f4ff;border-radius:0.85rem;border-left:4px solid #0891b2">
+  <h4 style="color:#1f2937;font-size:1rem;font-weight:700;margin-bottom:12px">🎯 Ilustrasi Interaktif — Klik untuk Melihat Hubungan Sudut</h4>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+    <button class="sudut-pill" style="color:#2563eb" onclick="hlSudut('sehadap','bss')">Sehadap</button>
+    <button class="sudut-pill" style="color:#059669" onclick="hlSudut('dalam-bers','bdb')">Dalam berseberangan</button>
+    <button class="sudut-pill" style="color:#dc2626" onclick="hlSudut('luar-bers','blb')">Luar berseberangan</button>
+    <button class="sudut-pill" style="color:#7c3aed" onclick="hlSudut('dalam-sep','bds')">Dalam sepihak</button>
+    <button class="sudut-pill" style="color:#db2777" onclick="hlSudut('luar-sep','bls')">Luar sepihak</button>
+    <button class="sudut-pill" style="color:#d97706" onclick="hlSudut('bertolak','bbt')">Bertolak belakang</button>
+  </div>
+  <div id="info-sudut" style="background:#fff;border-radius:0.65rem;padding:10px 14px;font-size:0.88rem;color:#6b7280;min-height:42px;border:1px solid #e5e8eb;margin-bottom:12px;line-height:1.6">
+    Pilih jenis hubungan sudut untuk melihat penjelasan.
+  </div>
+  <svg width="100%" viewBox="0 0 480 300" style="display:block;max-width:460px;margin:0 auto">
+    <defs>
+      <marker id="mArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+      </marker>
+    </defs>
+    <line x1="30" y1="110" x2="420" y2="110" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#mArr)" marker-start="url(#mArr)"/>
+    <line x1="30" y1="210" x2="420" y2="210" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#mArr)" marker-start="url(#mArr)"/>
+    <line x1="170" y1="25" x2="310" y2="290" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#mArr)" marker-start="url(#mArr)"/>
+    <text x="426" y="114" font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="#374151">k</text>
+    <text x="426" y="214" font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="#374151">l</text>
+    <text x="314" y="292" font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="#374151">m</text>
+    <path id="n1" d="M224,110 L174,110 A46,46 0 0,1 202,81 Z" fill="#93c5fd" opacity="0.7"/>
+    <path id="n2" d="M224,110 L202,81 A46,46 0 0,1 270,110 Z" fill="#93c5fd" opacity="0.7"/>
+    <path id="n3" d="M224,110 L270,110 A46,46 0 0,1 246,139 Z" fill="#93c5fd" opacity="0.7"/>
+    <path id="n4" d="M224,110 L246,139 A46,46 0 0,1 174,110 Z" fill="#93c5fd" opacity="0.7"/>
+    <path id="n5" d="M264,210 L214,210 A46,46 0 0,1 242,181 Z" fill="#93c5fd" opacity="0.7"/>
+    <path id="n6" d="M264,210 L242,181 A46,46 0 0,1 310,210 Z" fill="#93c5fd" opacity="0.7"/>
+    <path id="n7" d="M264,210 L310,210 A46,46 0 0,1 286,239 Z" fill="#93c5fd" opacity="0.7"/>
+    <path id="n8" d="M264,210 L286,239 A46,46 0 0,1 214,210 Z" fill="#93c5fd" opacity="0.7"/>
+    <text x="189" y="103" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">1</text>
+    <text x="232" y="94"  font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">2</text>
+    <text x="252" y="132" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">3</text>
+    <text x="208" y="134" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">4</text>
+    <text x="229" y="203" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">5</text>
+    <text x="273" y="194" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">6</text>
+    <text x="294" y="233" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">7</text>
+    <text x="250" y="237" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">8</text>
+    <line x1="90" y1="114" x2="82" y2="114" stroke="#d1d5db" stroke-width="0.5"/>
+    <line x1="82" y1="114" x2="82" y2="206" stroke="#d1d5db" stroke-width="0.5" stroke-dasharray="4 3"/>
+    <line x1="82" y1="206" x2="90" y2="206" stroke="#d1d5db" stroke-width="0.5"/>
+    <text x="64" y="164" font-family="Nunito,sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">dalam</text>
+  </svg>
+</div>`;
+}
+
+var _sudutAktif = null;
+var _sudutCfg = {
+  'sehadap':     { ids:[['n1','n5'],['n2','n6'],['n3','n7'],['n4','n8']], c:'#2563eb', info:'<b>Sehadap</b> — posisi yang sama di tiap titik potong. Selalu <b>sama besar</b>.<br>∠1=∠5 &nbsp;|&nbsp; ∠2=∠6 &nbsp;|&nbsp; ∠3=∠7 &nbsp;|&nbsp; ∠4=∠8' },
+  'dalam-bers':  { ids:[['n3','n5'],['n4','n6']], c:'#059669', info:'<b>Dalam berseberangan</b> — di antara garis k dan l, sisi berlawanan. Selalu <b>sama besar</b>.<br>∠3=∠5 &nbsp;|&nbsp; ∠4=∠6' },
+  'luar-bers':   { ids:[['n1','n7'],['n2','n8']], c:'#dc2626', info:'<b>Luar berseberangan</b> — di luar daerah k–l, sisi berlawanan. Selalu <b>sama besar</b>.<br>∠1=∠7 &nbsp;|&nbsp; ∠2=∠8' },
+  'dalam-sep':   { ids:[['n3','n6'],['n4','n5']], c:'#7c3aed', info:'<b>Dalam sepihak</b> — di antara garis k dan l, sisi yang sama. Jumlahnya <b>180°</b>.<br>∠3+∠6=180° &nbsp;|&nbsp; ∠4+∠5=180°' },
+  'luar-sep':    { ids:[['n1','n8'],['n2','n7']], c:'#db2777', info:'<b>Luar sepihak</b> — di luar daerah k–l, sisi yang sama. Jumlahnya <b>180°</b>.<br>∠1+∠8=180° &nbsp;|&nbsp; ∠2+∠7=180°' },
+  'bertolak':    { ids:[['n1','n3'],['n2','n4'],['n5','n7'],['n6','n8']], c:'#d97706', info:'<b>Bertolak belakang</b> — berhadapan di titik potong yang sama. Selalu <b>sama besar</b>.<br>Titik k: ∠1=∠3, ∠2=∠4 &nbsp;|&nbsp; Titik l: ∠5=∠7, ∠6=∠8' }
+};
+
+function hlSudut(tipe, btnId) {
+  var info = document.getElementById('info-sudut');
+  if (!info) return;
+  if (_sudutAktif === tipe) {
+    _resetSudut();
+    _sudutAktif = null;
+    info.innerHTML = 'Pilih jenis hubungan sudut untuk melihat penjelasan.';
+    return;
+  }
+  _resetSudut();
+  _sudutAktif = tipe;
+  for (var i = 1; i <= 8; i++) {
+    var el = document.getElementById('n' + i);
+    if (el) { el.style.fill = '#e5e7eb'; el.setAttribute('opacity', '0.5'); }
+  }
+  var cfg = _sudutCfg[tipe];
+  cfg.ids.forEach(function(pair) {
+    pair.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.style.fill = cfg.c; el.setAttribute('opacity', '0.75'); }
+    });
+  });
+  info.innerHTML = cfg.info;
+}
+
+function _resetSudut() {
+  for (var i = 1; i <= 8; i++) {
+    var el = document.getElementById('n' + i);
+    if (el) { el.style.fill = '#93c5fd'; el.setAttribute('opacity', '0.7'); }
+  }
+}
+
+// ====================================================
+// ILUSTRASI INTERAKTIF SUDUT SUPLEMEN & KOMPLEMEN (materi 2)
+// ====================================================
+function buatIlustrasiSK() {
+  return `
+<div style="margin-top:18px;padding:16px;background:#fdf4ff;border-radius:0.85rem;border-left:4px solid #a855f7">
+  <h4 style="color:#1f2937;font-size:1rem;font-weight:700;margin-bottom:12px">🎯 Ilustrasi Interaktif — Geser sudut untuk memahami konsepnya!</h4>
+
+  <!-- Tombol mode -->
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="sk-pill active-pill" id="sk-btn-komplemen" style="color:#0891b2;border-color:#0891b2;background:#ecfeff"
+      onclick="skMode('komplemen')">🔵 Komplemen (90°)</button>
+    <button class="sk-pill" id="sk-btn-suplemen" style="color:#7c3aed;border-color:#d1d5db;background:#fff"
+      onclick="skMode('suplemen')">🟣 Suplemen (180°)</button>
+  </div>
+
+  <!-- Info box -->
+  <div id="sk-info" style="background:#fff;border-radius:0.65rem;padding:10px 14px;font-size:0.88rem;color:#374151;min-height:48px;border:1px solid #e5e8eb;margin-bottom:14px;line-height:1.7"></div>
+
+  <!-- Slider -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+    <span style="font-size:0.8rem;font-weight:700;color:#6b7280;min-width:28px">1°</span>
+    <input type="range" id="sk-slider" min="1" max="89" value="40"
+      style="flex:1;accent-color:#a855f7;cursor:pointer"
+      oninput="skUpdate(this.value)">
+    <span id="sk-slider-max" style="font-size:0.8rem;font-weight:700;color:#6b7280;min-width:34px">89°</span>
+  </div>
+
+  <!-- Canvas SVG -->
+  <svg id="sk-svg" width="100%" viewBox="0 0 400 240" style="display:block;max-width:400px;margin:0 auto;border-radius:0.65rem;background:#fafafa">
+    <!-- Komplemen view (sudut dalam kotak 90°) -->
+    <g id="sk-g-komplemen">
+      <!-- Kotak siku-siku kecil -->
+      <rect x="190" y="170" width="14" height="14" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+      <!-- Garis horizontal (kaki tetap) -->
+      <line x1="60" y1="184" x2="340" y2="184" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <!-- Garis vertikal (kaki tetap) -->
+      <line x1="204" y1="30" x2="204" y2="184" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <!-- Arc α -->
+      <path id="sk-arc-a-k" d="" fill="#bae6fd" opacity="0.7" stroke="#0891b2" stroke-width="1.5"/>
+      <!-- Arc β -->
+      <path id="sk-arc-b-k" d="" fill="#e9d5ff" opacity="0.7" stroke="#a855f7" stroke-width="1.5"/>
+      <!-- Kaki sudut α (dari titik pojok ke kanan) -->
+      <line x1="204" y1="184" x2="340" y2="184" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Kaki sudut β (dari titik pojok ke atas) -->
+      <line x1="204" y1="184" x2="204" y2="40" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Kaki bersama (garis diagonal, sudut antara α & β) -->
+      <line id="sk-kaki-k" x1="204" y1="184" x2="280" y2="100" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Label α -->
+      <text id="sk-lbl-a-k" x="235" y="175" font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="#0891b2"></text>
+      <!-- Label β -->
+      <text id="sk-lbl-b-k" x="216" y="120" font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="#a855f7"></text>
+      <!-- Jumlah -->
+      <text id="sk-sum-k" x="200" y="22" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#374151" text-anchor="middle"></text>
+    </g>
+
+    <!-- Suplemen view (sudut di atas garis lurus) -->
+    <g id="sk-g-suplemen" style="display:none">
+      <!-- Garis lurus (180°) -->
+      <line x1="40" y1="160" x2="360" y2="160" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <!-- Arc α -->
+      <path id="sk-arc-a-s" d="" fill="#bae6fd" opacity="0.7" stroke="#0891b2" stroke-width="1.5"/>
+      <!-- Arc β -->
+      <path id="sk-arc-b-s" d="" fill="#e9d5ff" opacity="0.7" stroke="#a855f7" stroke-width="1.5"/>
+      <!-- Kaki kiri (sudut β dari titik ke kiri) -->
+      <line x1="200" y1="160" x2="50" y2="160" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Kaki kanan (sudut α dari titik ke kanan) -->
+      <line x1="200" y1="160" x2="360" y2="160" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Kaki bersama (garis ke atas, antara α & β) -->
+      <line id="sk-kaki-s" x1="200" y1="160" x2="270" y2="60" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Label α -->
+      <text id="sk-lbl-a-s" x="260" y="155" font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="#0891b2"></text>
+      <!-- Label β -->
+      <text id="sk-lbl-b-s" x="120" y="148" font-family="Nunito,sans-serif" font-size="14" font-weight="700" fill="#a855f7"></text>
+      <!-- Jumlah -->
+      <text id="sk-sum-s" x="200" y="22" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#374151" text-anchor="middle"></text>
+    </g>
+  </svg>
+
+  <p style="text-align:center;font-size:0.78rem;color:#9ca3af;margin-top:8px">Geser slider untuk mengubah besar sudut α</p>
+</div>`;
+}
+
+// State ilustrasi SK
+var _skMode = 'komplemen';
+
+function skMode(mode) {
+  _skMode = mode;
+  // Toggle tampilan SVG group
+  document.getElementById('sk-g-komplemen').style.display = (mode === 'komplemen') ? '' : 'none';
+  document.getElementById('sk-g-suplemen').style.display  = (mode === 'suplemen')  ? '' : 'none';
+
+  // Update tombol style
+  var bK = document.getElementById('sk-btn-komplemen');
+  var bS = document.getElementById('sk-btn-suplemen');
+  if (mode === 'komplemen') {
+    bK.style.borderColor = '#0891b2'; bK.style.background = '#ecfeff'; bK.classList.add('active-pill');
+    bS.style.borderColor = '#d1d5db'; bS.style.background = '#fff';    bS.classList.remove('active-pill');
+    // Reset slider ke max 89
+    var sl = document.getElementById('sk-slider');
+    sl.max = 89;
+    if (parseInt(sl.value) > 89) sl.value = 40;
+    document.getElementById('sk-slider-max').textContent = '89°';
+  } else {
+    bS.style.borderColor = '#7c3aed'; bS.style.background = '#fdf4ff'; bS.classList.add('active-pill');
+    bK.style.borderColor = '#d1d5db'; bK.style.background = '#fff';    bK.classList.remove('active-pill');
+    var sl = document.getElementById('sk-slider');
+    sl.max = 179;
+    if (parseInt(sl.value) < 1) sl.value = 60;
+    document.getElementById('sk-slider-max').textContent = '179°';
+  }
+  skUpdate(document.getElementById('sk-slider').value);
+}
+
+function skUpdate(val) {
+  val = parseInt(val);
+  var mode = _skMode;
+
+  if (mode === 'komplemen') {
+    // α + β = 90°
+    var alpha = val;          // sudut yang digeser
+    var beta  = 90 - alpha;  // sudut komplemen
+
+    // Update info
+    document.getElementById('sk-info').innerHTML =
+      '<b style="color:#0891b2">∠α = ' + alpha + '°</b> &nbsp;+&nbsp; <b style="color:#a855f7">∠β = ' + beta + '°</b> &nbsp;=&nbsp; <b style="color:#374151">90°</b><br>' +
+      '<span style="color:#6b7280;font-size:0.84rem">∠α dan ∠β saling <b>berkomplemen</b> (berpenyiku) — jumlahnya selalu 90°.<br>' +
+      'Komplemen ∠α = 90° − ' + alpha + '° = <b>' + beta + '°</b></span>';
+
+    // Hitung sudut kaki bersama dari horizontal (garis biru = kanan)
+    // α diukur dari kaki biru (kanan / horizontal) ke kaki hitam
+    var rad = (alpha * Math.PI) / 180;
+    var ox = 204, oy = 184, r = 120;
+    var kx = ox + r * Math.cos(Math.PI - rad); // ke kiri-atas karena sudut dari kanan
+    var ky = oy - r * Math.sin(rad);
+
+    // Pastikan kaki selalu dalam kuadran kanan atas (antara 0–90°)
+    kx = ox + r * Math.cos(rad);
+    ky = oy - r * Math.sin(rad);
+
+    document.getElementById('sk-kaki-k').setAttribute('x2', kx);
+    document.getElementById('sk-kaki-k').setAttribute('y2', ky);
+
+    // Arc α: dari kanan (0°) ke sudut alpha
+    var arcRA = describeArc(ox, oy, 52, 0, -alpha); // negatif karena SVG y terbalik
+    document.getElementById('sk-arc-a-k').setAttribute('d', 'M'+ox+','+oy+' '+arcRA+' Z');
+
+    // Arc β: dari alpha ke 90°
+    var arcRB = describeArc(ox, oy, 38, -alpha, -90);
+    document.getElementById('sk-arc-b-k').setAttribute('d', 'M'+ox+','+oy+' '+arcRB+' Z');
+
+    // Label α
+    var midA = (alpha / 2) * Math.PI / 180;
+    document.getElementById('sk-lbl-a-k').setAttribute('x', ox + 68 * Math.cos(midA));
+    document.getElementById('sk-lbl-a-k').setAttribute('y', oy - 68 * Math.sin(midA) + 5);
+    document.getElementById('sk-lbl-a-k').textContent = 'α=' + alpha + '°';
+
+    // Label β
+    var midB = (alpha + beta / 2) * Math.PI / 180;
+    document.getElementById('sk-lbl-b-k').setAttribute('x', ox + 50 * Math.cos(midB) - 8);
+    document.getElementById('sk-lbl-b-k').setAttribute('y', oy - 50 * Math.sin(midB));
+    document.getElementById('sk-lbl-b-k').textContent = 'β=' + beta + '°';
+
+    document.getElementById('sk-sum-k').textContent = 'α + β = ' + alpha + '° + ' + beta + '° = 90° ✓';
+
+  } else {
+    // α + β = 180°
+    var alpha = val;
+    var beta  = 180 - alpha;
+    var ox = 200, oy = 160, r = 130;
+
+    document.getElementById('sk-info').innerHTML =
+      '<b style="color:#0891b2">∠α = ' + alpha + '°</b> &nbsp;+&nbsp; <b style="color:#a855f7">∠β = ' + beta + '°</b> &nbsp;=&nbsp; <b style="color:#374151">180°</b><br>' +
+      '<span style="color:#6b7280;font-size:0.84rem">∠α dan ∠β saling <b>bersuplemen</b> (berpelurus) — jumlahnya selalu 180°.<br>' +
+      'Suplemen ∠α = 180° − ' + alpha + '° = <b>' + beta + '°</b></span>';
+
+    // Kaki bersama: sudut alpha dari kanan (positif x)
+    var rad = (alpha * Math.PI) / 180;
+    var kx = ox + r * Math.cos(Math.PI - rad); // dari kiri
+    var ky = oy - r * Math.sin(rad);
+    // Kaki bersama arahnya dari titik O ke atas-kanan sesuai alpha dari kaki kanan
+    var kx2 = ox + r * Math.cos(rad);
+    var ky2 = oy - r * Math.sin(rad);
+
+    document.getElementById('sk-kaki-s').setAttribute('x2', kx2);
+    document.getElementById('sk-kaki-s').setAttribute('y2', ky2);
+
+    // Arc α: dari 0° (kanan) ke alpha (ke atas)
+    var arcRA = describeArc(ox, oy, 55, 0, -alpha);
+    document.getElementById('sk-arc-a-s').setAttribute('d', 'M'+ox+','+oy+' '+arcRA+' Z');
+
+    // Arc β: dari alpha ke 180° (kiri)
+    var arcRB = describeArc(ox, oy, 40, -alpha, -180);
+    document.getElementById('sk-arc-b-s').setAttribute('d', 'M'+ox+','+oy+' '+arcRB+' Z');
+
+    // Label α
+    var midA = (alpha / 2) * Math.PI / 180;
+    document.getElementById('sk-lbl-a-s').setAttribute('x', ox + 72 * Math.cos(midA) - 10);
+    document.getElementById('sk-lbl-a-s').setAttribute('y', oy - 72 * Math.sin(midA) + 5);
+    document.getElementById('sk-lbl-a-s').textContent = 'α=' + alpha + '°';
+
+    // Label β
+    var midB = (alpha + beta / 2) * Math.PI / 180;
+    document.getElementById('sk-lbl-b-s').setAttribute('x', ox + 56 * Math.cos(midB) - 8);
+    document.getElementById('sk-lbl-b-s').setAttribute('y', oy - 56 * Math.sin(midB));
+    document.getElementById('sk-lbl-b-s').textContent = 'β=' + beta + '°';
+
+    document.getElementById('sk-sum-s').textContent = 'α + β = ' + alpha + '° + ' + beta + '° = 180° ✓';
+  }
+}
+
+// Helper: deskripsi arc SVG
+function describeArc(cx, cy, r, startDeg, endDeg) {
+  var start = polarToCart(cx, cy, r, startDeg);
+  var end   = polarToCart(cx, cy, r, endDeg);
+  var large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+  var sweep = (endDeg < startDeg) ? 0 : 1;
+  return 'L ' + start.x + ' ' + start.y + ' A ' + r + ' ' + r + ' 0 ' + large + ' ' + sweep + ' ' + end.x + ' ' + end.y;
+}
+function polarToCart(cx, cy, r, deg) {
+  var rad = (deg * Math.PI) / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+
+// ====================================================
+// DATA MATERI & SOAL
+// ====================================================
+const DATA = {
+
+  // ======================== KELAS 7 ========================
+  7: {
+    bilangan_bulat: {
+      title: 'Bilangan Bulat',
+      icon: '🔢',
+      color: '#6366f1',
+      bg: '#eef2ff',
+      sections: [
+        { heading: '📌 Pengertian Bilangan Bulat', text: 'Bilangan bulat adalah bilangan yang terdiri dari bilangan bulat negatif (..., -3, -2, -1), nol (0), dan bilangan bulat positif (1, 2, 3, ...).' },
+        { heading: '➕ Operasi Penjumlahan & Pengurangan', list: ['Positif + Positif = Positif', 'Negatif + Negatif = Negatif', 'Positif + Negatif = tergantung nilai yang lebih besar'], example: '-5 + 3 = -2  |  -4 - (-6) = -4 + 6 = 2' },
+        { heading: '✖️ Operasi Perkalian & Pembagian', list: ['(+) × (+) = Positif', '(-) × (-) = Positif', '(+) × (-) = Negatif', '(-) × (+) = Negatif'], example: '-3 × -4 = 12  |  -12 ÷ 4 = -3' },
+        { heading: '📊 Sifat-sifat Bilangan Bulat', list: ['Komutatif: a + b = b + a', 'Asosiatif: (a+b)+c = a+(b+c)', 'Distributif: a×(b+c) = a×b + a×c'] }
+      ],
+      questions: [
+        { q: "Hasil dari -8 + 5 = ...", type: "mc", options: ["-3","3","-13","13"], answer: "-3" },
+        { q: "Hasil dari -6 - (-4) = ...", type: "mc", options: ["-10","-2","2","10"], answer: "-2" },
+        { q: "Hasil dari (-3) × (-7) = ...", type: "input", answer: "21" },
+        { q: "Hasil dari -24 ÷ 6 = ...", type: "input", answer: "-4" },
+        { q: "Hasil dari 5 + (-9) = ...", type: "mc", options: ["4","-4","14","-14"], answer: "-4" },
+        { q: "Hasil dari (-5) × 4 = ...", type: "input", answer: "-20" },
+        { q: "Tanda hasil (-) × (-) adalah ...", type: "mc", options: ["Positif","Negatif","Nol","Tak tentu"], answer: "Positif" },
+        { q: "Hasil dari -15 ÷ (-3) = ...", type: "input", answer: "5" },
+        { q: "Hasil dari -7 + (-8) = ...", type: "mc", options: ["-15","15","-1","1"], answer: "-15" },
+        { q: "Hasil dari 12 - 20 = ...", type: "input", answer: "-8" }
+      ]
+    },
+    bilangan_rasional: {
+      title: 'Bilangan Rasional',
+      icon: '½',
+      color: '#0891b2',
+      bg: '#ecfeff',
+      sections: [
+        { heading: '📌 Pengertian Bilangan Rasional', text: 'Bilangan rasional adalah bilangan yang dapat dinyatakan dalam bentuk a/b, di mana a dan b adalah bilangan bulat dan b ≠ 0.' },
+        { heading: '➕ Penjumlahan & Pengurangan Pecahan', text: 'Samakan penyebutnya terlebih dahulu, kemudian jumlahkan/kurangkan pembilangnya.', example: '1/3 + 1/4 = 4/12 + 3/12 = 7/12' },
+        { heading: '✖️ Perkalian & Pembagian Pecahan', list: ['Perkalian: a/b × c/d = (a×c)/(b×d)', 'Pembagian: a/b ÷ c/d = a/b × d/c'], example: '2/3 × 3/4 = 6/12 = 1/2  |  2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6' },
+        { heading: '🔄 Mengubah Bentuk Pecahan', list: ['Pecahan biasa → desimal: bagi pembilang dengan penyebut', 'Desimal → pecahan: tulis di atas 10, 100, dst.', 'Pecahan campuran: gabungan bilangan bulat dan pecahan'] }
+      ],
+      questions: [
+        { q: "Hasil dari 1/2 + 1/3 = ...", type: "mc", options: ["2/5","5/6","2/6","1/6"], answer: "5/6" },
+        { q: "Hasil dari 3/4 - 1/4 = ...", type: "mc", options: ["2/4","1/2","4/4","2/8"], answer: "1/2" },
+        { q: "Hasil dari 2/3 × 3/4 = ...", type: "mc", options: ["6/12","1/2","5/12","2/1"], answer: "1/2" },
+        { q: "Hasil dari 3/5 ÷ 3/10 = ...", type: "input", answer: "2" },
+        { q: "Pecahan 3/4 dalam desimal adalah ...", type: "mc", options: ["0,75","0,34","0,43","0,25"], answer: "0,75" },
+        { q: "Hasil dari 1/6 + 1/3 = ...", type: "mc", options: ["2/9","1/2","3/6","2/18"], answer: "1/2" },
+        { q: "Bilangan 0,25 sama dengan pecahan ...", type: "mc", options: ["1/4","1/5","2/5","1/2"], answer: "1/4" },
+        { q: "Hasil dari 5/6 - 1/3 = ...", type: "mc", options: ["4/3","1/2","3/6","4/6"], answer: "1/2" },
+        { q: "Hasil dari 4/5 × 5/8 = ...", type: "mc", options: ["20/40","1/2","9/13","4/8"], answer: "1/2" },
+        { q: "Hasil dari 2/3 ÷ 4/9 = ...", type: "mc", options: ["3/2","1/2","8/27","2/1"], answer: "3/2" }
+      ]
+    },
+    perbandingan: {
+      title: 'Perbandingan',
+      icon: '⚖️',
+      color: '#d97706',
+      bg: '#fffbeb',
+      sections: [
+        { heading: '📌 Pengertian Perbandingan', text: 'Perbandingan adalah membandingkan dua besaran sejenis dengan cara membagi. Perbandingan a : b artinya a dibagi b.' },
+        { heading: '⚖️ Perbandingan Senilai', text: 'Dua besaran berbanding senilai jika saat satu besaran bertambah, besaran lain juga bertambah secara proporsional.', example: 'Jika 3 buku seharga Rp9.000, maka 5 buku = 5/3 × 9.000 = Rp15.000' },
+        { heading: '🔄 Perbandingan Berbalik Nilai', text: 'Dua besaran berbanding berbalik nilai jika saat satu besaran bertambah, besaran lain berkurang secara proporsional.', example: 'Jika 4 pekerja menyelesaikan pekerjaan dalam 6 hari, maka 8 pekerja = 4/8 × 6 = 3 hari' },
+        { heading: '📐 Skala', text: 'Skala = Jarak pada peta : Jarak sebenarnya.', example: 'Skala 1:200.000, jarak peta 3 cm → jarak asli = 3 × 200.000 = 600.000 cm = 6 km' }
+      ],
+      questions: [
+        { q: "Perbandingan 4 : 8 disederhanakan menjadi ...", type: "mc", options: ["1:2","2:4","4:8","1:4"], answer: "1:2" },
+        { q: "Jika 2 kg gula harganya Rp20.000, maka 5 kg gula harganya Rp ...", type: "input", answer: "50000" },
+        { q: "Perbandingan senilai terjadi jika satu nilai naik maka nilai lain ...", type: "mc", options: ["Naik","Turun","Tetap","Berubah bebas"], answer: "Naik" },
+        { q: "4 pekerja menyelesaikan pekerjaan dalam 12 hari. Berapa hari untuk 6 pekerja?", type: "input", answer: "8" },
+        { q: "Skala peta 1:500.000. Jarak di peta 2 cm. Jarak asli = ... km", type: "input", answer: "10" },
+        { q: "Perbandingan 15 : 25 = ...", type: "mc", options: ["3:5","5:3","1:5","2:5"], answer: "3:5" },
+        { q: "Jika 6 buku harganya Rp30.000, maka 10 buku harganya Rp ...", type: "input", answer: "50000" },
+        { q: "Perbandingan berbalik nilai: 3 hari untuk 8 orang. Berapa orang untuk 6 hari?", type: "input", answer: "4" },
+        { q: "Nilai yang sebanding dengan 2/3 adalah ...", type: "mc", options: ["4/6","3/4","1/3","2/4"], answer: "4/6" },
+        { q: "Jika a:b = 2:3 dan a = 10, maka b = ...", type: "input", answer: "15" }
+      ]
+    },
+    kesebangunan: {
+      title: 'Kesebangunan',
+      icon: '🔷',
+      color: '#7c3aed',
+      bg: '#f5f3ff',
+      sections: [
+        { heading: '📌 Pengertian Kesebangunan', text: 'Dua bangun datar dikatakan sebangun jika sudut-sudut yang bersesuaian sama besar dan sisi-sisi yang bersesuaian memiliki perbandingan yang sama (proporsional).' },
+        { heading: '✅ Syarat Dua Segitiga Sebangun', list: ['Sudut-sudut yang bersesuaian sama besar (AA)', 'Perbandingan sisi-sisi yang bersesuaian sama (SSS)', 'Dua sisi proporsional dengan sudut apit sama (SAS)'] },
+        { heading: '🔷 Kekongruenan', text: 'Dua bangun kongruen jika bentuk dan ukurannya sama persis.', example: 'Dua persegi panjang 3×4 cm adalah kongruen. Persegi panjang 3×4 dan 6×8 adalah sebangun.' },
+        { heading: '📐 Menghitung Sisi yang Belum Diketahui', text: 'Gunakan perbandingan sisi yang bersesuaian: sisi₁/sisi₂ = sisi₃/sisi₄', example: 'Segitiga ABC ~ DEF, AB=4, DE=8, BC=3. Maka EF = 8/4 × 3 = 6' }
+      ],
+      questions: [
+        { q: "Dua bangun sebangun jika ...", type: "mc", options: ["Sudut sama & sisi proporsional","Hanya sisi sama","Hanya sudut sama","Luas sama"], answer: "Sudut sama & sisi proporsional" },
+        { q: "Dua segitiga ABC dan DEF sebangun. AB=6, DE=9, BC=4. Panjang EF = ...", type: "input", answer: "6" },
+        { q: "Dua bangun kongruen pasti ...", type: "mc", options: ["Sebangun","Tidak sebangun","Berbeda bentuk","Berbeda ukuran"], answer: "Sebangun" },
+        { q: "Persegi panjang 4×6 sebangun dengan 8×... Nilai yang hilang = ...", type: "input", answer: "12" },
+        { q: "Syarat dua segitiga sebangun (AA) berarti ...", type: "mc", options: ["Dua sudut sama","Semua sisi sama","Dua sisi sama","Luas sama"], answer: "Dua sudut sama" },
+        { q: "Segitiga I punya sisi 3,4,5. Segitiga II sebangun dengan perbandingan 1:2. Sisi terpanjang Segitiga II = ...", type: "input", answer: "10" },
+        { q: "Perbandingan sisi dua bangun sebangun = 1:3. Jika sisi kecil = 5 cm, sisi besar = ... cm", type: "input", answer: "15" },
+        { q: "Faktor skala dari bangun kecil ke besar jika perbandingannya 2:5 adalah ...", type: "mc", options: ["2,5","0,4","5","2"], answer: "2,5" },
+        { q: "Dua persegi dengan sisi 4 cm dan 4 cm adalah ...", type: "mc", options: ["Kongruen","Sebangun saja","Tidak berhubungan","Berbeda"], answer: "Kongruen" },
+        { q: "Segitiga ABC ~ DEF. AC=10, DF=5, AB=8. Panjang DE = ...", type: "input", answer: "4" }
+      ]
+    },
+    hubungan_sudut: {
+      title: 'Hubungan Antar Sudut (1)',
+      icon: '📐',
+      color: '#0891b2',
+      bg: '#ecfeff',
+      sections: [
+        {
+          heading: '📌 Garis Sejajar & Garis Transversal',
+          text: 'Jika dua garis sejajar (k dan l) dipotong oleh garis transversal (m), terbentuk 8 sudut. Sudut 1–4 di titik potong garis k, sudut 5–8 di titik potong garis l. Sudut 1, 2, 7, 8 adalah sudut luar. Sudut 3, 4, 5, 6 adalah sudut dalam.'
+        },
+        {
+          heading: '↔️ Sudut Bertolak Belakang',
+          text: 'Sudut bertolak belakang terbentuk saat dua garis saling berpotongan. Letaknya berhadapan di titik potong yang SAMA dan nilainya SELALU SAMA BESAR.',
+          list: [
+            'Di titik k: ∠1 bertolak belakang dengan ∠3 → ∠1 = ∠3',
+            'Di titik k: ∠2 bertolak belakang dengan ∠4 → ∠2 = ∠4',
+            'Di titik l: ∠5 bertolak belakang dengan ∠7 → ∠5 = ∠7',
+            'Di titik l: ∠6 bertolak belakang dengan ∠8 → ∠6 = ∠8'
+          ],
+          example: 'Jika ∠2 = 65°, maka ∠4 = 65° (bertolak belakang). ∠1 = ∠3 = 180° − 65° = 115°'
+        },
+        {
+          heading: '🟦 Sudut Sehadap',
+          text: 'Sudut sehadap menempati posisi yang sama di tiap titik potong. Nilainya SAMA BESAR.',
+          list: ['∠1 = ∠5', '∠2 = ∠6', '∠3 = ∠7', '∠4 = ∠8'],
+          example: 'Jika ∠1 = 70°, maka ∠5 = 70°'
+        },
+        {
+          heading: '🟩 Sudut Dalam & Luar Berseberangan',
+          text: 'Berada di sisi berlawanan dari transversal. Nilainya SAMA BESAR.',
+          list: [
+            'Dalam berseberangan: ∠3 = ∠5  dan  ∠4 = ∠6',
+            'Luar berseberangan: ∠1 = ∠7  dan  ∠2 = ∠8'
+          ],
+          example: 'Jika ∠3 = 55°, maka ∠5 = 55°'
+        },
+        {
+          heading: '🟪 Sudut Dalam & Luar Sepihak',
+          text: 'Berada di sisi yang sama dari transversal. Jumlahnya SELALU 180°.',
+          list: [
+            'Dalam sepihak: ∠3 + ∠6 = 180°  dan  ∠4 + ∠5 = 180°',
+            'Luar sepihak: ∠1 + ∠8 = 180°  dan  ∠2 + ∠7 = 180°'
+          ],
+          example: 'Jika ∠4 = 70°, maka ∠5 = 180° − 70° = 110°'
+        },
+        {
+          heading: '📋 Ringkasan Lengkap',
+          list: [
+            'Bertolak belakang → Sama besar (∠1=∠3, ∠2=∠4, ∠5=∠7, ∠6=∠8)',
+            'Sehadap → Sama besar (∠1=∠5, ∠2=∠6, ∠3=∠7, ∠4=∠8)',
+            'Dalam berseberangan → Sama besar (∠3=∠5, ∠4=∠6)',
+            'Luar berseberangan → Sama besar (∠1=∠7, ∠2=∠8)',
+            'Dalam sepihak → Jumlah 180° (∠3+∠6, ∠4+∠5)',
+            'Luar sepihak → Jumlah 180° (∠1+∠8, ∠2+∠7)'
+          ]
+        }
+      ],
+      questions: [
+        { q: "Dua sudut yang saling bertolak belakang memiliki besar yang ...", type: "mc", options: ["Sama besar","Berjumlah 180°","Berjumlah 90°","Selalu berbeda"], answer: "Sama besar" },
+        { q: "Jika ∠2 = 75°, maka ∠4 (bertolak belakang dengan ∠2) = ... °", type: "input", answer: "75" },
+        { q: "∠3 dan ∠5 pada dua garis sejajar yang dipotong transversal disebut sudut ...", type: "mc", options: ["Dalam berseberangan","Luar berseberangan","Sehadap","Dalam sepihak"], answer: "Dalam berseberangan" },
+        { q: "Jika ∠1 = 65°, maka ∠5 (sudut sehadap) = ... °", type: "input", answer: "65" },
+        { q: "Sudut dalam sepihak selalu berjumlah ...", type: "mc", options: ["180°","90°","360°","Sama besar"], answer: "180°" },
+        { q: "Jika ∠3 = 110°, maka ∠6 (dalam sepihak) = ... °", type: "input", answer: "70" },
+        { q: "∠1 dan ∠7 pada dua garis sejajar adalah sudut ...", type: "mc", options: ["Luar berseberangan","Dalam berseberangan","Sehadap","Dalam sepihak"], answer: "Luar berseberangan" },
+        { q: "Jika ∠2 = 130°, besar ∠4 yang bertolak belakang dengan ∠2 adalah ... °", type: "input", answer: "130" },
+        { q: "Jika ∠2 = 80°, maka ∠8 (luar sepihak) = ... °", type: "input", answer: "100" },
+        { q: "Pasangan sudut berikut yang SAMA BESAR adalah ...", type: "mc", options: ["∠3 dan ∠6","∠4 dan ∠5","∠3 dan ∠5","∠3 dan ∠4"], answer: "∠3 dan ∠5" }
+      ]
+    },
+
+    // ===== MATERI BARU: SUDUT SUPLEMEN & KOMPLEMEN =====
+    sudut_suplemen_komplemen: {
+      title: 'Hubungan Antar Sudut (2)',
+      icon: '📏',
+      color: '#a855f7',
+      bg: '#fdf4ff',
+      sections: [
+        {
+          heading: '📌 Pengertian Sudut Komplemen (Berpenyiku)',
+          text: 'Dua sudut disebut saling berkomplemen atau berpenyiku jika jumlah kedua sudut tersebut adalah 90°.',
+          list: [
+            '∠α + ∠β = 90°',
+            'Komplemen dari sudut α = 90° − α',
+            'Komplemen dari sudut β = 90° − β'
+          ],
+          example: 'Jika ∠A = 35°, maka komplemen ∠A = 90° − 35° = 55°. Cek: 35° + 55° = 90° ✓'
+        },
+        {
+          heading: '📌 Pengertian Sudut Suplemen (Berpelurus)',
+          text: 'Dua sudut disebut saling bersuplemen atau berpelurus jika jumlah kedua sudut tersebut adalah 180°.',
+          list: [
+            '∠α + ∠β = 180°',
+            'Suplemen dari sudut α = 180° − α',
+            'Suplemen dari sudut β = 180° − β'
+          ],
+          example: 'Jika ∠P = 110°, maka suplemen ∠P = 180° − 110° = 70°. Cek: 110° + 70° = 180° ✓'
+        },
+        {
+          heading: '🔑 Cara Mudah Mengingat',
+          list: [
+            'Kom-plemen → 90° (bayangkan sudut siku-siku / pojok meja)',
+            'Su-plemen → 180° (bayangkan garis lurus / pelurus)',
+            'Komplemen: C (huruf ke-3) → 90 (angka 9 ada di posisi ke-9)',
+            'Suplemen: S (huruf ke-19) → 180 (kebalikan dari 0°)'
+          ]
+        },
+        {
+          heading: '⚠️ Penting: Sudut yang Bisa Berkomplemen & Bersuplemen',
+          list: [
+            'Sudut yang bisa berkomplemen: hanya 0° < α < 90° (sudut lancip)',
+            'Sudut yang bisa bersuplemen: hanya 0° < α < 180° (sudut lancip dan tumpul)',
+            'Sudut 90° tidak punya komplemen (karena komplemen = 90° − 90° = 0°)',
+            'Sudut 180° tidak punya suplemen (karena suplemen = 180° − 180° = 0°)'
+          ]
+        },
+        {
+          heading: '🧮 Contoh Soal Lengkap',
+          list: [
+            'Komplemen dari 40° = 90° − 40° = 50°',
+            'Suplemen dari 40° = 180° − 40° = 140°',
+            'Jika ∠A dan ∠B berkomplemen, ∠A = 3x dan ∠B = 2x → 3x + 2x = 90° → x = 18°',
+            'Jika ∠P dan ∠Q bersuplemen, ∠P = 4y dan ∠Q = 5y → 4y + 5y = 180° → y = 20°'
+          ]
+        },
+        {
+          heading: '📊 Perbandingan Komplemen vs Suplemen',
+          list: [
+            'Komplemen: ∠α + ∠β = 90° | contoh: 30° & 60°, 45° & 45°, 20° & 70°',
+            'Suplemen: ∠α + ∠β = 180° | contoh: 60° & 120°, 90° & 90°, 30° & 150°',
+            'Jika sebuah sudut adalah komplemen dirinya sendiri → sudut 45°',
+            'Jika sebuah sudut adalah suplemen dirinya sendiri → sudut 90°'
+          ]
+        }
+      ],
+      questions: [
+        { q: "Dua sudut saling berkomplemen (berpenyiku) jika jumlahnya ...", type: "mc", options: ["90°","180°","360°","45°"], answer: "90°" },
+        { q: "Dua sudut saling bersuplemen (berpelurus) jika jumlahnya ...", type: "mc", options: ["180°","90°","270°","360°"], answer: "180°" },
+        { q: "Komplemen dari sudut 35° adalah ... °", type: "input", answer: "55" },
+        { q: "Suplemen dari sudut 70° adalah ... °", type: "input", answer: "110" },
+        { q: "Jika ∠A = 2x dan komplemen ∠A = 3x, maka nilai x = ... °", type: "input", answer: "18" },
+        { q: "Suplemen dari sudut 130° adalah ... °", type: "input", answer: "50" },
+        { q: "Komplemen dari sudut 62° adalah ... °", type: "input", answer: "28" },
+        { q: "∠P dan ∠Q bersuplemen. ∠P = 4y dan ∠Q = 5y. Nilai ∠P = ... °", type: "input", answer: "80" },
+        { q: "Sudut yang merupakan komplemen dari dirinya sendiri besarnya ...", type: "mc", options: ["45°","90°","60°","30°"], answer: "45°" },
+        { q: "Sudut yang merupakan suplemen dari dirinya sendiri besarnya ...", type: "mc", options: ["90°","45°","180°","60°"], answer: "90°" }
+      ]
+    }
+  },
+
+  // ======================== KELAS 8 ========================
+  8: {
+    relasi_fungsi: {
+      title: 'Relasi dan Fungsi',
+      icon: '🔗',
+      color: '#0891b2',
+      bg: '#ecfeff',
+      sections: [
+        { heading: '📌 Pengertian Relasi', text: 'Relasi adalah aturan yang menghubungkan anggota himpunan satu (domain) ke himpunan lain (kodomain).' },
+        { heading: '📌 Pengertian Fungsi', text: 'Fungsi adalah relasi khusus di mana setiap anggota domain tepat dipasangkan dengan satu anggota kodomain.' },
+        { heading: '🧮 Notasi Fungsi', text: 'Fungsi dinyatakan sebagai f(x). Misal f(x) = 2x + 1 berarti untuk x=3, f(3) = 2(3)+1 = 7.', example: 'f(x) = x² - 1. Maka f(4) = 4² - 1 = 15' },
+        { heading: '📊 Domain, Kodomain, Range', list: ['Domain: himpunan nilai x yang menjadi input', 'Kodomain: himpunan semua nilai yang mungkin menjadi output', 'Range: himpunan nilai output yang benar-benar dipetakan'] }
+      ],
+      questions: [
+        { q: "Fungsi adalah relasi yang setiap anggota domain dipasangkan dengan ...", type: "mc", options: ["Tepat satu kodomain","Lebih dari satu kodomain","Semua kodomain","Tidak ada kodomain"], answer: "Tepat satu kodomain" },
+        { q: "Jika f(x) = 3x - 2, maka f(4) = ...", type: "input", answer: "10" },
+        { q: "Jika f(x) = x² + 1, maka f(3) = ...", type: "input", answer: "10" },
+        { q: "Himpunan nilai input suatu fungsi disebut ...", type: "mc", options: ["Domain","Kodomain","Range","Pemetaan"], answer: "Domain" },
+        { q: "Himpunan nilai output yang benar-benar dihasilkan disebut ...", type: "mc", options: ["Range","Domain","Kodomain","Fungsi"], answer: "Range" },
+        { q: "Jika f(x) = 2x + 5, maka f(-2) = ...", type: "input", answer: "1" },
+        { q: "Diagram panah yang menunjukkan fungsi harus ...", type: "mc", options: ["Setiap domain punya tepat 1 panah","Setiap domain punya 2 panah","Tidak ada panah","Panah ke semua kodomain"], answer: "Setiap domain punya tepat 1 panah" },
+        { q: "f(x) = 4x - 6. Nilai x jika f(x) = 10 adalah ...", type: "input", answer: "4" },
+        { q: "Banyak fungsi dari himpunan {1,2} ke {a,b,c} adalah ...", type: "mc", options: ["9","6","4","8"], answer: "9" },
+        { q: "f(x) = x² - 3x. Nilai f(5) = ...", type: "input", answer: "10" }
+      ]
+    },
+    persamaan_garis: {
+      title: 'Persamaan Garis Lurus',
+      icon: '📈',
+      color: '#059669',
+      bg: '#ecfdf5',
+      sections: [
+        { heading: '📌 Bentuk Umum', text: 'Persamaan garis lurus: y = mx + c, di mana m = gradien (kemiringan) dan c = konstanta (titik potong sumbu y).' },
+        { heading: '📐 Gradien (m)', text: 'Gradien adalah ukuran kemiringan garis. m = (y₂-y₁)/(x₂-x₁)', example: 'Titik (1,2) dan (3,6): m = (6-2)/(3-1) = 4/2 = 2' },
+        { heading: '✏️ Menentukan Persamaan Garis', list: ['Diketahui gradien m dan titik (x₁,y₁): y - y₁ = m(x - x₁)', 'Diketahui dua titik: hitung m dulu, lalu gunakan rumus di atas'], example: 'Gradien 2, titik (1,3): y-3 = 2(x-1) → y = 2x+1' },
+        { heading: '🔄 Hubungan Dua Garis', list: ['Sejajar: gradien sama (m₁ = m₂)', 'Tegak lurus: m₁ × m₂ = -1'] }
+      ],
+      questions: [
+        { q: "Gradien garis y = 3x - 5 adalah ...", type: "input", answer: "3" },
+        { q: "Titik potong garis y = 2x + 4 dengan sumbu y adalah ...", type: "mc", options: ["(0,4)","(4,0)","(0,2)","(-2,0)"], answer: "(0,4)" },
+        { q: "Gradien garis melalui (1,2) dan (3,8) adalah ...", type: "input", answer: "3" },
+        { q: "Dua garis sejajar jika ...", type: "mc", options: ["Gradien sama","Gradien berlawanan tanda","Hasil kali gradien = -1","Gradien = 0"], answer: "Gradien sama" },
+        { q: "Persamaan garis dengan gradien 2 melalui titik (0,5) adalah ...", type: "mc", options: ["y=2x+5","y=5x+2","y=2x-5","y=x+5"], answer: "y=2x+5" },
+        { q: "Gradien garis yang tegak lurus y = 4x + 1 adalah ...", type: "mc", options: ["-1/4","4","-4","1/4"], answer: "-1/4" },
+        { q: "Titik potong garis y = x - 3 dengan sumbu x adalah ...", type: "mc", options: ["(3,0)","(0,-3)","(-3,0)","(0,3)"], answer: "(3,0)" },
+        { q: "Persamaan garis melalui (2,5) dengan gradien 3 adalah y = 3x + ...", type: "input", answer: "-1" },
+        { q: "Gradien garis 2y = 6x - 4 adalah ...", type: "input", answer: "3" },
+        { q: "Garis y = -2x + 1 tegak lurus dengan garis bergradien ...", type: "mc", options: ["1/2","2","-1/2","-2"], answer: "1/2" }
+      ]
+    },
+    statistika: {
+      title: 'Statistika',
+      icon: '📊',
+      color: '#dc2626',
+      bg: '#fef2f2',
+      sections: [
+        { heading: '📌 Pengertian Statistika', text: 'Statistika adalah ilmu yang mempelajari pengumpulan, penyajian, pengolahan, dan penafsiran data.' },
+        { heading: '📊 Ukuran Pemusatan Data', list: ['Mean (rata-rata): jumlah semua data ÷ banyak data', 'Median: nilai tengah setelah data diurutkan', 'Modus: nilai yang paling sering muncul'], example: 'Data: 4,6,8,6,10. Mean=34/5=6,8 | Median=6 | Modus=6' },
+        { heading: '📈 Penyajian Data', list: ['Tabel frekuensi', 'Diagram batang', 'Diagram lingkaran', 'Histogram'] },
+        { heading: '📏 Jangkauan', text: 'Jangkauan = nilai maksimum - nilai minimum.', example: 'Data: 3,7,2,9,5. Jangkauan = 9 - 2 = 7' }
+      ],
+      questions: [
+        { q: "Data: 5, 7, 8, 6, 4. Rata-rata (mean) adalah ...", type: "input", answer: "6" },
+        { q: "Data: 3, 5, 7, 9, 11. Median adalah ...", type: "input", answer: "7" },
+        { q: "Data: 4, 6, 6, 7, 8, 6, 5. Modus adalah ...", type: "input", answer: "6" },
+        { q: "Jangkauan dari data 2, 5, 8, 3, 10 adalah ...", type: "input", answer: "8" },
+        { q: "Nilai yang paling sering muncul dalam data disebut ...", type: "mc", options: ["Modus","Median","Mean","Jangkauan"], answer: "Modus" },
+        { q: "Data: 10, 12, 14, 16, 18. Median adalah ...", type: "input", answer: "14" },
+        { q: "Data: 6, 8, 10, 12. Mean = ...", type: "input", answer: "9" },
+        { q: "Data: 3, 5, 5, 7, 8, 9. Median adalah ...", type: "mc", options: ["6","5","7","5,5"], answer: "6" },
+        { q: "Data 3 siswa: 70, 80, 90. Rata-rata = ...", type: "input", answer: "80" },
+        { q: "Selisih nilai terbesar dan terkecil disebut ...", type: "mc", options: ["Jangkauan","Median","Mean","Modus"], answer: "Jangkauan" }
+      ]
+    }
+  },
+
+  // ======================== KELAS 9 ========================
+  9: {
+    transformasi: {
+      title: 'Transformasi Geometri',
+      icon: '🔄',
+      color: '#7c3aed',
+      bg: '#f5f3ff',
+      sections: [
+        { heading: '📌 Pengertian Transformasi', text: 'Transformasi geometri adalah perubahan posisi, ukuran, atau bentuk suatu bangun berdasarkan aturan tertentu.' },
+        { heading: '↔️ Translasi (Pergeseran)', text: 'Memindahkan titik sejauh vektor (a, b). Titik (x, y) → (x+a, y+b).', example: 'Titik A(3,5) ditranslasi (2,-1) → A\'(5,4)' },
+        { heading: '🔃 Rotasi (Perputaran)', text: 'Memutar bangun sebesar sudut θ. Rotasi 90° CCW: (x,y) → (-y,x).', example: 'Titik B(4,2) dirotasi 90° CCW terhadap O → B\'(-2,4)' },
+        { heading: '🪞 Refleksi (Pencerminan)', list: ['Terhadap sumbu x: (x,y) → (x,-y)', 'Terhadap sumbu y: (x,y) → (-x,y)', 'Terhadap y=x: (x,y) → (y,x)', 'Terhadap y=-x: (x,y) → (-y,-x)'] },
+        { heading: '🔍 Dilatasi', text: 'Mengubah ukuran bangun dengan faktor skala k dari pusat O. (x,y) → (kx,ky).', example: 'Titik C(2,3) didilatasi k=2 → C\'(4,6)' }
+      ],
+      questions: [
+        { q: "Titik A(3,4) ditranslasi (2,−1). Bayangan A adalah ...", type: "mc", options: ["(5,3)","(1,5)","(3,5)","(5,5)"], answer: "(5,3)" },
+        { q: "Titik B(6,2) dicerminkan terhadap sumbu x. Bayangan B adalah ...", type: "mc", options: ["(6,-2)","(-6,2)","(-6,-2)","(6,2)"], answer: "(6,-2)" },
+        { q: "Titik C(3,5) dicerminkan terhadap sumbu y. Bayangan C adalah ...", type: "mc", options: ["(-3,5)","(3,-5)","(-3,-5)","(3,5)"], answer: "(-3,5)" },
+        { q: "Titik D(4,2) didilatasi dengan faktor k=3 terhadap O. Bayangan D adalah ...", type: "mc", options: ["(12,6)","(7,5)","(4,6)","(12,2)"], answer: "(12,6)" },
+        { q: "Titik P(2,5) ditranslasi (-3,4). Koordinat bayangannya adalah ...", type: "mc", options: ["(-1,9)","(5,1)","(-1,1)","(2,9)"], answer: "(-1,9)" },
+        { q: "Rotasi 90° berlawanan jarum jam dari titik (x,y) menghasilkan ...", type: "mc", options: ["(-y,x)","(y,-x)","(-x,y)","(x,-y)"], answer: "(-y,x)" },
+        { q: "Titik E(3,4) dirotasi 90° CCW terhadap O. Bayangan E adalah ...", type: "mc", options: ["(-4,3)","(4,-3)","(-3,4)","(3,-4)"], answer: "(-4,3)" },
+        { q: "Titik F(5,2) dicerminkan terhadap y=x. Bayangan F adalah ...", type: "mc", options: ["(2,5)","(5,-2)","(-5,2)","(-2,-5)"], answer: "(2,5)" },
+        { q: "Dilatasi dengan k=-2 dari titik G(1,3) terhadap O menghasilkan ...", type: "mc", options: ["(-2,-6)","(2,6)","(-1,-3)","(3,1)"], answer: "(-2,-6)" },
+        { q: "Titik H(4,6) ditranslasi (−4,−6). Bayangan H adalah ...", type: "mc", options: ["(0,0)","(8,12)","(-4,6)","(4,-6)"], answer: "(0,0)" }
+      ]
+    },
+    peluang: {
+      title: 'Peluang',
+      icon: '🎲',
+      color: '#d97706',
+      bg: '#fffbeb',
+      sections: [
+        { heading: '📌 Pengertian Peluang', text: 'Peluang adalah ukuran kemungkinan suatu kejadian terjadi. Nilainya antara 0 (mustahil) dan 1 (pasti).' },
+        { heading: '🧮 Rumus Peluang', text: 'P(A) = n(A) / n(S), di mana n(A) = banyak kejadian A, n(S) = banyak semua kemungkinan.', example: 'Dadu 6 sisi, P(angka ganjil) = 3/6 = 1/2' },
+        { heading: '🎯 Frekuensi Harapan', text: 'Frekuensi harapan = P(A) × banyak percobaan.', example: 'P(A) = 1/4, dilakukan 80 percobaan → frekuensi harapan = 20' },
+        { heading: '🔄 Peluang Komplemen', text: 'P(A\') = 1 - P(A).', example: 'P(hujan) = 0,3 → P(tidak hujan) = 0,7' }
+      ],
+      questions: [
+        { q: "Sebuah dadu dilempar. P(muncul angka 6) = ...", type: "mc", options: ["1/6","1/3","1/2","2/6"], answer: "1/6" },
+        { q: "Sebuah koin dilempar. P(muncul gambar) = ...", type: "mc", options: ["1/2","1","1/3","2/3"], answer: "1/2" },
+        { q: "P(A) = 0,4. Maka P(A') = ...", type: "input", answer: "0,6" },
+        { q: "Dadu dilempar, P(angka ganjil) = ...", type: "mc", options: ["1/2","1/3","1/6","2/3"], answer: "1/2" },
+        { q: "Dalam kantong ada 3 bola merah dan 7 bola biru. P(bola merah) = ...", type: "mc", options: ["3/10","7/10","1/3","3/7"], answer: "3/10" },
+        { q: "P(A) = 1/4. Jika percobaan dilakukan 80 kali, frekuensi harapan A = ...", type: "input", answer: "20" },
+        { q: "Peluang kejadian yang mustahil adalah ...", type: "mc", options: ["0","1","0,5","tak terhingga"], answer: "0" },
+        { q: "Dadu dilempar 120 kali. Frekuensi harapan muncul angka 2 = ...", type: "input", answer: "20" },
+        { q: "Dari 52 kartu remi, P(kartu As) = ...", type: "mc", options: ["1/13","4/52","1/4","4/13"], answer: "1/13" },
+        { q: "P(hujan) = 0,35. P(tidak hujan) = ...", type: "mc", options: ["0,65","0,35","0,5","0,75"], answer: "0,65" }
+      ]
+    }
+  }
+};
+
+const GRADE_COLOR = { 7: '#6366f1', 8: '#0891b2', 9: '#d97706' };
+
+// ====================================================
+// APP STATE
+// ====================================================
+let studentName = '', studentClass = '', studentGrade = 0;
+let selectedTopicKey = '';
+let questions = [], currentQ = 0, score = 0;
+let timerInterval = null, timeLeft = 900;
+
+function parseGrade(s) { return parseInt(s.charAt(0), 10); }
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) { pg.classList.add('active'); pg.scrollTop = 0; }
+}
+
+function getTopicData() {
+  return DATA[studentGrade] && DATA[studentGrade][selectedTopicKey]
+    ? DATA[studentGrade][selectedTopicKey] : null;
+}
+
+// Auto-login
+(function() {
+  const n = localStorage.getItem('nalriva_name');
+  const c = localStorage.getItem('nalriva_class');
+  if (n && c) { studentName = n; studentClass = c; studentGrade = parseGrade(c); goHome(); }
+})();
+
+// ====================================================
+// LOGIN
+// ====================================================
+document.getElementById('btn-login').addEventListener('click', function(e) {
+  e.preventDefault();
+  const n = document.getElementById('inp-name').value.trim();
+  const c = document.getElementById('inp-class').value;
+  const err = document.getElementById('login-error');
+  if (!n || !c) { err.textContent = '⚠️ Nama dan kelas wajib diisi!'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  studentName = n; studentClass = c; studentGrade = parseGrade(c);
+  localStorage.setItem('nalriva_name', n);
+  localStorage.setItem('nalriva_class', c);
+  goHome();
+});
+
+function goHome() {
+  document.getElementById('greet-text').textContent = 'Halo, ' + studentName + '! 😊';
+  showPage('home');
+}
+
+function doLogout() {
+  localStorage.removeItem('nalriva_name');
+  localStorage.removeItem('nalriva_class');
+  studentName = ''; studentClass = ''; studentGrade = 0;
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-class').value = '';
+  showPage('login');
+}
+
+document.getElementById('btn-logout').addEventListener('click', doLogout);
+document.getElementById('btn-home').addEventListener('click', goHome);
+
+// ====================================================
+// TOPIC PICKER
+// ====================================================
+document.getElementById('btn-start').addEventListener('click', showTopicPicker);
+document.getElementById('btn-other-topic').addEventListener('click', showTopicPicker);
+document.getElementById('btn-back-topic').addEventListener('click', goHome);
+
+function showTopicPicker() {
+  const gradeData = DATA[studentGrade];
+  document.getElementById('topic-class-label').textContent = 'Kelas ' + studentClass + ' — pilih materi yang ingin dipelajari';
+  const list = document.getElementById('topic-list');
+  list.innerHTML = '';
+  if (!gradeData || Object.keys(gradeData).length === 0) {
+    list.innerHTML = '<p class="text-gray-500 text-center py-8">Belum ada materi untuk kelas ini.</p>';
+  } else {
+    Object.entries(gradeData).forEach(([key, topic], idx) => {
+      const card = document.createElement('button');
+      card.className = 'topic-card slide-up';
+      card.style.animationDelay = (idx * 0.07) + 's';
+      card.innerHTML = `
+        <div class="topic-icon" style="background:${topic.bg};color:${topic.color}">${topic.icon}</div>
+        <div style="flex:1;min-width:0">
+          <div style="color:#1f2937;font-size:1rem;font-weight:700">${topic.title}</div>
+          <div class="topic-meta">${topic.questions.length} soal • Kelas ${studentGrade}</div>
+        </div>
+        <div style="color:${topic.color};flex-shrink:0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>`;
+      card.addEventListener('click', () => selectTopic(key));
+      list.appendChild(card);
+    });
+  }
+  showPage('topic');
+  lucide.createIcons();
+}
+
+function selectTopic(key) {
+  selectedTopicKey = key;
+  showMaterial();
+}
+
+// ====================================================
+// MATERIAL
+// ====================================================
+document.getElementById('btn-back-material').addEventListener('click', showTopicPicker);
+document.getElementById('btn-start-task').addEventListener('click', startTask);
+
+function showMaterial() {
+  const topic = getTopicData();
+  if (!topic) { startTask(); return; }
+
+  document.getElementById('material-label').textContent = 'Kelas ' + studentClass + ' • ' + topic.title;
+
+  const content = document.getElementById('material-content');
+  content.innerHTML = '';
+
+  topic.sections.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'material-section';
+    let html = '<h4>' + sec.heading + '</h4>';
+    if (sec.text) html += '<p>' + sec.text + '</p>';
+    if (sec.list) {
+      html += '<ul>';
+      sec.list.forEach(item => { html += '<li>' + item + '</li>'; });
+      html += '</ul>';
+    }
+    if (sec.example) {
+      html += '<p style="margin-top:10px;font-style:italic;border-top:1px solid #e5e8eb;padding-top:10px;color:#4f46e5"><strong>Contoh:</strong> ' + sec.example + '</p>';
+    }
+    div.innerHTML = html;
+    content.appendChild(div);
+  });
+
+  // Ilustrasi interaktif sudut (materi 1 — garis sejajar transversal)
+  if (selectedTopicKey === 'hubungan_sudut') {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = buatIlustrasiSudut();
+    content.appendChild(wrap);
+    _sudutAktif = null;
+    _resetSudut();
+  }
+
+  // Ilustrasi interaktif suplemen & komplemen (materi 2)
+  if (selectedTopicKey === 'sudut_suplemen_komplemen') {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = buatIlustrasiSK();
+    content.appendChild(wrap);
+    // Init dengan mode komplemen dan sudut awal
+    _skMode = 'komplemen';
+    setTimeout(function() {
+      skMode('komplemen');
+      skUpdate(40);
+    }, 50);
+  }
+
+  showPage('material');
+}
+
+// ====================================================
+// TASK ENGINE
+// ====================================================
+document.getElementById('btn-retry').addEventListener('click', startTask);
+
+function startTask() {
+  const topic = getTopicData();
+  if (!topic || !topic.questions.length) return;
+  questions = [...topic.questions];
+  currentQ = 0; score = 0; timeLeft = 900;
+  document.getElementById('task-topic-label').textContent = topic.title;
+  showPage('task');
+  buildDots();
+  renderQuestion();
+  startTimer();
+}
+
+function buildDots() {
+  const wrap = document.getElementById('progress-dots');
+  wrap.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' current' : '');
+    d.id = 'dot-' + i;
+    wrap.appendChild(d);
+  });
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-number').textContent = 'Soal ' + (currentQ + 1);
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-counter').textContent = 'Soal ' + (currentQ + 1) + '/' + questions.length;
+  document.getElementById('q-score-live').textContent = '✅ ' + score + ' benar';
+  document.getElementById('q-feedback').style.display = 'none';
+
+  const optWrap = document.getElementById('q-options');
+  const inpWrap = document.getElementById('q-input-wrap');
+  optWrap.innerHTML = '';
+
+  if (q.type === 'mc') {
+    inpWrap.style.display = 'none';
+    optWrap.style.display = 'block';
+    q.options.forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.addEventListener('click', () => handleMC(b, opt, q.answer));
+      optWrap.appendChild(b);
+    });
+  } else {
+    optWrap.style.display = 'none';
+    inpWrap.style.display = 'block';
+    const inp = document.getElementById('q-input');
+    inp.value = '';
+    inp.disabled = false;
+    document.getElementById('q-submit').disabled = false;
+    setTimeout(() => inp.focus(), 100);
+  }
+
+  const card = document.getElementById('q-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function handleMC(btn, selected, answer) {
+  document.querySelectorAll('.opt-btn').forEach(b => { b.disabled = true; b.style.pointerEvents = 'none'; });
+  const isCorrect = selected === answer;
+  if (isCorrect) { btn.classList.add('correct'); score++; }
+  else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt-btn').forEach(b => { if (b.textContent === answer) b.classList.add('correct'); });
+  }
+  showFeedback(isCorrect);
+  setTimeout(nextQuestion, 1200);
+}
+
+document.getElementById('q-submit').addEventListener('click', function(e) {
+  e.preventDefault();
+  const val = document.getElementById('q-input').value.trim();
+  if (!val) return;
+  const q = questions[currentQ];
+  const normalize = s => s.toLowerCase().replace(',', '.').trim();
+  const isCorrect = normalize(val) === normalize(q.answer);
+  if (isCorrect) score++;
+  showFeedback(isCorrect);
+  this.disabled = true;
+  document.getElementById('q-input').disabled = true;
+  setTimeout(nextQuestion, 1200);
+});
+
+document.getElementById('q-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!document.getElementById('q-submit').disabled) document.getElementById('q-submit').click();
+  }
+});
+
+function showFeedback(correct) {
+  const fb = document.getElementById('q-feedback');
+  fb.style.display = 'block';
+  fb.textContent = correct ? '✅ Benar!' : '❌ Salah';
+  fb.style.color = correct ? '#10b981' : '#ef4444';
+}
+
+function nextQuestion() {
+  const dot = document.getElementById('dot-' + currentQ);
+  if (dot) { dot.classList.remove('current'); dot.classList.add('done'); }
+  currentQ++;
+  document.getElementById('q-input').disabled = false;
+  document.getElementById('q-submit').disabled = false;
+  if (currentQ >= questions.length) { finishTask(); return; }
+  const nd = document.getElementById('dot-' + currentQ);
+  if (nd) nd.classList.add('current');
+  renderQuestion();
+}
+
+// ====================================================
+// TIMER
+// ====================================================
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 900;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) { clearInterval(timerInterval); finishTask(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timer-text').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  const fill = document.getElementById('timer-fill');
+  fill.style.width = (timeLeft / 900 * 100) + '%';
+  fill.style.background = timeLeft <= 60 ? '#ef4444' : timeLeft <= 180 ? '#f59e0b' : '#10b981';
+}
+
+// ====================================================
+// HASIL
+// ====================================================
+function finishTask() {
+  clearInterval(timerInterval);
+  const topic = getTopicData();
+  const total = questions.length;
+  const wrong = total - score;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById('result-name').textContent = studentName + ' — Kelas ' + studentClass;
+  document.getElementById('result-topic').textContent = (topic ? topic.icon + ' ' + topic.title : '');
+  document.getElementById('result-score').textContent = pct;
+  document.getElementById('result-correct').textContent = score;
+  document.getElementById('result-wrong').textContent = wrong;
+  document.getElementById('result-status').style.display = 'none';
+
+  let emoji = '🤗', msg = 'Semangat! Coba lagi ya!';
+  if (pct === 100)    { emoji = '🏆'; msg = 'Sempurna! Kamu luar biasa!'; }
+  else if (pct >= 80) { emoji = '🌟'; msg = 'Hebat! Terus pertahankan!'; }
+  else if (pct >= 60) { emoji = '💪'; msg = 'Bagus! Ayo tingkatkan lagi!'; }
+  else if (pct >= 40) { emoji = '📚'; msg = 'Jangan menyerah, terus belajar!'; }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-msg').textContent = msg;
+
+  if (GOOGLE_FORM_URL && GOOGLE_FORM_URL.trim()) {
+    submitToGoogleForm(studentName, studentClass, topic ? topic.title : '', pct, score, wrong);
+  }
+
+  showPage('result');
+}
+
+function submitToGoogleForm(name, kelas, materi, skor, benar, salah) {
+  const data = { nama: name, kelas, materi, skor, benar, salah, waktu: new Date().toLocaleString('id-ID') };
+  fetch(GOOGLE_FORM_URL, {
+    method: 'POST', mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(() => showSubmitStatus(true)).catch(() => showSubmitStatus(false));
+}
+
+function showSubmitStatus(sent) {
+  const el = document.getElementById('result-status');
+  el.innerHTML = sent
+    ? '<span style="color:#10b981">✅ Skor terkirim ke guru</span>'
+    : '<span style="color:#ef4444">⚠️ Gagal mengirim. Cek koneksi internet.</span>';
+  el.style.display = 'block';
+}
+
+lucide.createIcons();
+</script>
+</body>
+</html>

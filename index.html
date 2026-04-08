@@ -560,7 +560,312 @@ function skUpdate(val) {
     document.getElementById('sk-sum-s').textContent = 'α + β = ' + alpha + '° + ' + beta + '° = 180° ✓';
   }
 }
+// ILUSTRASI INTERAKTIF PERSAMAAN GARIS LURUS (kelas 8)
+// ====================================================
+function buatIlustrasiGaris() {
+  return `
+<div style="margin-top:18px;padding:16px;background:#eef2ff;border-radius:0.85rem;border-left:4px solid #4f46e5">
+  <h4 style="color:#1f2937;font-size:1rem;font-weight:700;margin-bottom:12px">🎯 Ilustrasi Interaktif — Geser slider untuk memahami persamaan garis lurus!</h4>
 
+  <!-- TABS -->
+  <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap" id="gl-tabs">
+    <button class="sk-pill active-pill" id="gl-t0" style="color:#4f46e5;border-color:#4f46e5;background:#eef2ff;font-size:0.78rem" onclick="glTab(0)">🎯 Gradien & Persamaan</button>
+    <button class="sk-pill" id="gl-t1" style="color:#6b7280;border-color:#d1d5db;background:#fff;font-size:0.78rem" onclick="glTab(1)">📍 Dua Titik</button>
+    <button class="sk-pill" id="gl-t2" style="color:#6b7280;border-color:#d1d5db;background:#fff;font-size:0.78rem" onclick="glTab(2)">🔗 Dua Garis</button>
+    <button class="sk-pill" id="gl-t3" style="color:#6b7280;border-color:#d1d5db;background:#fff;font-size:0.78rem" onclick="glTab(3)">📐 Dari Titik & m</button>
+  </div>
+
+  <!-- PANEL 0 -->
+  <div id="gl-p0">
+    <div id="gl-eq0" style="text-align:center;font-size:1.2rem;font-weight:700;color:#4f46e5;margin-bottom:10px">y = 1x + 0</div>
+    <canvas id="gl-c0" style="width:100%;border-radius:0.65rem;border:1px solid #e5e8eb;background:#f8fafb;display:block" height="220"></canvas>
+    <div style="margin-top:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:0.82rem;font-weight:700;color:#6b7280;min-width:110px">Gradien (m)</span>
+        <input type="range" min="-4" max="4" step="0.5" value="1" id="gl-sm" style="flex:1;accent-color:#4f46e5" oninput="glDraw0()">
+        <span id="gl-vm" style="font-size:0.82rem;font-weight:700;color:#4f46e5;min-width:30px">1</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:0.82rem;font-weight:700;color:#6b7280;min-width:110px">Konstanta (c)</span>
+        <input type="range" min="-5" max="5" step="1" value="0" id="gl-sc" style="flex:1;accent-color:#4f46e5" oninput="glDraw0()">
+        <span id="gl-vc" style="font-size:0.82rem;font-weight:700;color:#4f46e5;min-width:30px">0</span>
+      </div>
+    </div>
+    <div id="gl-info0" style="background:#fff;border-radius:0.65rem;padding:10px 14px;font-size:0.84rem;color:#374151;min-height:44px;border:1px solid #e5e8eb;margin-top:10px;line-height:1.7"></div>
+  </div>
+
+  <!-- PANEL 1 -->
+  <div id="gl-p1" style="display:none">
+    <div id="gl-eq1" style="text-align:center;font-size:1.1rem;font-weight:700;color:#4f46e5;margin-bottom:10px">—</div>
+    <canvas id="gl-c1" style="width:100%;border-radius:0.65rem;border:1px solid #e5e8eb;background:#f8fafb;display:block" height="220"></canvas>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+      <div style="background:#eff6ff;border-radius:0.65rem;padding:10px">
+        <div style="font-size:0.76rem;font-weight:700;color:#3b82f6;margin-bottom:6px">🔵 Titik 1</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <span style="font-size:0.78rem;font-weight:700;min-width:20px">x₁</span>
+          <input type="range" min="-5" max="5" step="1" value="-2" id="gl-x1" style="flex:1;accent-color:#3b82f6" oninput="glDraw1()">
+          <span id="gl-vx1" style="font-size:0.78rem;font-weight:700;color:#3b82f6;min-width:18px">-2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:0.78rem;font-weight:700;min-width:20px">y₁</span>
+          <input type="range" min="-5" max="5" step="1" value="-1" id="gl-y1" style="flex:1;accent-color:#3b82f6" oninput="glDraw1()">
+          <span id="gl-vy1" style="font-size:0.78rem;font-weight:700;color:#3b82f6;min-width:18px">-1</span>
+        </div>
+      </div>
+      <div style="background:#f0fdf4;border-radius:0.65rem;padding:10px">
+        <div style="font-size:0.76rem;font-weight:700;color:#10b981;margin-bottom:6px">🟢 Titik 2</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <span style="font-size:0.78rem;font-weight:700;min-width:20px">x₂</span>
+          <input type="range" min="-5" max="5" step="1" value="2" id="gl-x2" style="flex:1;accent-color:#10b981" oninput="glDraw1()">
+          <span id="gl-vx2" style="font-size:0.78rem;font-weight:700;color:#10b981;min-width:18px">2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:0.78rem;font-weight:700;min-width:20px">y₂</span>
+          <input type="range" min="-5" max="5" step="1" value="3" id="gl-y2" style="flex:1;accent-color:#10b981" oninput="glDraw1()">
+          <span id="gl-vy2" style="font-size:0.78rem;font-weight:700;color:#10b981;min-width:18px">3</span>
+        </div>
+      </div>
+    </div>
+    <div id="gl-info1" style="background:#fff;border-radius:0.65rem;padding:10px 14px;font-size:0.84rem;color:#374151;min-height:44px;border:1px solid #e5e8eb;margin-top:10px;line-height:1.7"></div>
+  </div>
+
+  <!-- PANEL 2 -->
+  <div id="gl-p2" style="display:none">
+    <canvas id="gl-c2" style="width:100%;border-radius:0.65rem;border:1px solid #e5e8eb;background:#f8fafb;display:block" height="220"></canvas>
+    <div style="margin-top:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:0.82rem;font-weight:700;color:#4f46e5;min-width:110px">m garis 1</span>
+        <input type="range" min="-4" max="4" step="0.5" value="2" id="gl-m1" style="flex:1;accent-color:#4f46e5" oninput="glDraw2()">
+        <span id="gl-vm1" style="font-size:0.82rem;font-weight:700;color:#4f46e5;min-width:30px">2</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:0.82rem;font-weight:700;color:#ef4444;min-width:110px">m garis 2</span>
+        <input type="range" min="-4" max="4" step="0.5" value="2" id="gl-m2" style="flex:1;accent-color:#ef4444" oninput="glDraw2()">
+        <span id="gl-vm2" style="font-size:0.82rem;font-weight:700;color:#ef4444;min-width:30px">2</span>
+      </div>
+    </div>
+    <div id="gl-info2" style="background:#fff;border-radius:0.65rem;padding:10px 14px;font-size:0.84rem;color:#374151;min-height:44px;border:1px solid #e5e8eb;margin-top:10px;line-height:1.7"></div>
+  </div>
+
+  <!-- PANEL 3 -->
+  <div id="gl-p3" style="display:none">
+    <div id="gl-eq3" style="text-align:center;font-size:1.2rem;font-weight:700;color:#4f46e5;margin-bottom:10px">y - ? = m(x - ?)</div>
+    <canvas id="gl-c3" style="width:100%;border-radius:0.65rem;border:1px solid #e5e8eb;background:#f8fafb;display:block" height="220"></canvas>
+    <div style="margin-top:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <span style="font-size:0.82rem;font-weight:700;color:#6b7280;min-width:110px">Gradien (m)</span>
+        <input type="range" min="-3" max="3" step="0.5" value="2" id="gl-pm" style="flex:1;accent-color:#4f46e5" oninput="glDraw3()">
+        <span id="gl-vpm" style="font-size:0.82rem;font-weight:700;color:#4f46e5;min-width:30px">2</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <span style="font-size:0.82rem;font-weight:700;color:#6b7280;min-width:110px">x₁ titik</span>
+        <input type="range" min="-4" max="4" step="1" value="1" id="gl-px1" style="flex:1;accent-color:#ef4444" oninput="glDraw3()">
+        <span id="gl-vpx1" style="font-size:0.82rem;font-weight:700;color:#ef4444;min-width:30px">1</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:0.82rem;font-weight:700;color:#6b7280;min-width:110px">y₁ titik</span>
+        <input type="range" min="-4" max="4" step="1" value="3" id="gl-py1" style="flex:1;accent-color:#ef4444" oninput="glDraw3()">
+        <span id="gl-vpy1" style="font-size:0.82rem;font-weight:700;color:#ef4444;min-width:30px">3</span>
+      </div>
+    </div>
+    <div id="gl-info3" style="background:#fff;border-radius:0.65rem;padding:10px 14px;font-size:0.84rem;color:#374151;min-height:44px;border:1px solid #e5e8eb;margin-top:10px;line-height:1.7"></div>
+  </div>
+
+  <p style="text-align:center;font-size:0.75rem;color:#9ca3af;margin-top:8px">Geser slider untuk mengubah nilai secara langsung</p>
+</div>`;
+}
+
+// ====== STATE & HELPERS ILUSTRASI GARIS ======
+var _glTab = 0;
+
+function glTab(i) {
+  _glTab = i;
+  for(var j=0;j<4;j++){
+    var p=document.getElementById('gl-p'+j), t=document.getElementById('gl-t'+j);
+    if(p) p.style.display=(i===j)?'':'none';
+    if(t){
+      if(i===j){t.style.borderColor='#4f46e5';t.style.background='#eef2ff';t.style.color='#4f46e5';t.classList.add('active-pill');}
+      else{t.style.borderColor='#d1d5db';t.style.background='#fff';t.style.color='#6b7280';t.classList.remove('active-pill');}
+    }
+  }
+  [glDraw0,glDraw1,glDraw2,glDraw3][i]();
+}
+
+function glInitCanvas(id) {
+  var cv=document.getElementById(id);
+  if(!cv) return null;
+  var dpr=window.devicePixelRatio||1;
+  var w=cv.parentElement.clientWidth||300;
+  cv.width=w*dpr; cv.height=220*dpr;
+  var ctx=cv.getContext('2d');
+  ctx.scale(dpr,dpr);
+  return {ctx:ctx,W:w,H:220};
+}
+
+function glGrid(ctx,W,H,ox,oy,step) {
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#f8fafb'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(0,0,0,0.06)'; ctx.lineWidth=0.5;
+  for(var x=ox%step;x<=W;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(var y=oy%step;y<=H;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.strokeStyle='rgba(0,0,0,0.25)'; ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(W,oy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox,H);ctx.stroke();
+  ctx.fillStyle='rgba(0,0,0,0.3)';
+  ctx.beginPath();ctx.moveTo(W-6,oy-4);ctx.lineTo(W,oy);ctx.lineTo(W-6,oy+4);ctx.fill();
+  ctx.beginPath();ctx.moveTo(ox-4,6);ctx.lineTo(ox,0);ctx.lineTo(ox+4,6);ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,0.4)'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
+  for(var i=-5;i<=5;i++){
+    if(i===0) continue;
+    var px=ox+i*step, py=oy+i*step;
+    if(px>10&&px<W-10) ctx.fillText(i,px,oy+13);
+    if(py>10&&py<H-10) ctx.fillText(-i,ox-13,py+3);
+  }
+  ctx.fillText('x',W-8,oy+13); ctx.fillText('y',ox+12,9);
+}
+
+function glTC(gx,gy,ox,oy,step){return {x:ox+gx*step, y:oy-gy*step};}
+
+function glLine(ctx,m,c,W,H,ox,oy,step,color,lw){
+  var x1=-ox/step, x2=(W-ox)/step;
+  var p1=glTC(x1,m*x1+c,ox,oy,step), p2=glTC(x2,m*x2+c,ox,oy,step);
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=lw||2.5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); ctx.restore();
+}
+
+function glPoint(ctx,gx,gy,ox,oy,step,color,label){
+  var p=glTC(gx,gy,ox,oy,step);
+  ctx.save(); ctx.fillStyle=color;
+  ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.stroke();
+  if(label){ctx.fillStyle=color;ctx.font='bold 11px sans-serif';ctx.fillText(label,p.x+9,p.y-8);}
+  ctx.restore();
+}
+
+function glFmt(v){return Math.round(v*10)/10;}
+function glEq(m,c){
+  var ms=m===1?'':m===-1?'-':m;
+  var cs=c===0?'':(c>0?' + '+c:' − '+Math.abs(c));
+  return 'y = '+ms+'x'+cs;
+}
+
+function glDraw0(){
+  var m=parseFloat(document.getElementById('gl-sm').value);
+  var c=parseFloat(document.getElementById('gl-sc').value);
+  document.getElementById('gl-vm').textContent=m;
+  document.getElementById('gl-vc').textContent=c;
+  document.getElementById('gl-eq0').textContent=glEq(m,c);
+  var r=glInitCanvas('gl-c0'); if(!r) return;
+  var ctx=r.ctx,W=r.W,H=r.H, ox=W/2,oy=H/2,step=H/12;
+  glGrid(ctx,W,H,ox,oy,step);
+  glLine(ctx,m,c,W,H,ox,oy,step,'#4f46e5',2.5);
+  glPoint(ctx,0,c,ox,oy,step,'#10b981','(0,'+c+')');
+  if(m!==0){
+    var p0=glTC(0,c,ox,oy,step),p1=glTC(2,c,ox,oy,step),p2=glTC(2,c+m*2,ox,oy,step);
+    ctx.save(); ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle='#f59e0b'; ctx.font='bold 10px sans-serif';
+    ctx.textAlign='center'; ctx.fillText('run=2',(p0.x+p1.x)/2,p1.y+13);
+    ctx.textAlign='left'; ctx.fillText('rise='+glFmt(m*2),p1.x+4,(p1.y+p2.y)/2+4);
+    ctx.restore();
+  }
+  var arah=m>0?'naik ke kanan (positif)':m<0?'turun ke kanan (negatif)':'mendatar (m = 0)';
+  document.getElementById('gl-info0').innerHTML=
+    '<b>m = '+m+'</b> → garis <b>'+arah+'</b><br>'+
+    '<b>c = '+c+'</b> → memotong sumbu y di <b>(0, '+c+')</b>';
+}
+
+function glDraw1(){
+  var x1=parseInt(document.getElementById('gl-x1').value);
+  var y1=parseInt(document.getElementById('gl-y1').value);
+  var x2=parseInt(document.getElementById('gl-x2').value);
+  var y2=parseInt(document.getElementById('gl-y2').value);
+  document.getElementById('gl-vx1').textContent=x1;
+  document.getElementById('gl-vy1').textContent=y1;
+  document.getElementById('gl-vx2').textContent=x2;
+  document.getElementById('gl-vy2').textContent=y2;
+  var r=glInitCanvas('gl-c1'); if(!r) return;
+  var ctx=r.ctx,W=r.W,H=r.H, ox=W/2,oy=H/2,step=H/12;
+  glGrid(ctx,W,H,ox,oy,step);
+  if(x1===x2){
+    var pa=glTC(x1,-100,ox,oy,step),pb=glTC(x1,100,ox,oy,step);
+    ctx.save(); ctx.strokeStyle='#4f46e5'; ctx.lineWidth=2.5; ctx.setLineDash([6,4]);
+    ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y); ctx.stroke(); ctx.restore();
+    document.getElementById('gl-eq1').textContent='x = '+x1+' (garis vertikal)';
+    document.getElementById('gl-info1').innerHTML='<b>x₁ = x₂ → Garis VERTIKAL</b><br>Gradien tidak terdefinisi. Persamaan: <b>x = '+x1+'</b>';
+    glPoint(ctx,x1,y1,ox,oy,step,'#3b82f6','('+x1+','+y1+')');
+    glPoint(ctx,x2,y2,ox,oy,step,'#10b981','('+x2+','+y2+')');
+    return;
+  }
+  var m=(y2-y1)/(x2-x1), c=y1-m*x1, mf=glFmt(m), cf=glFmt(c);
+  document.getElementById('gl-eq1').textContent=glEq(mf,cf);
+  glLine(ctx,m,c,W,H,ox,oy,step,'#4f46e5',2.5);
+  var pa=glTC(x1,y1,ox,oy,step),pb=glTC(x2,y1,ox,oy,step),pc=glTC(x2,y2,ox,oy,step);
+  ctx.save(); ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y); ctx.lineTo(pc.x,pc.y); ctx.stroke();
+  ctx.setLineDash([]); ctx.fillStyle='#f59e0b'; ctx.font='bold 10px sans-serif';
+  ctx.textAlign='center'; ctx.fillText('Δx='+(x2-x1),(pa.x+pb.x)/2,pb.y+(y2>y1?13:-5));
+  ctx.textAlign=x2>x1?'left':'right'; ctx.fillText('Δy='+(y2-y1),pc.x+(x2>x1?4:-4),(pb.y+pc.y)/2+4);
+  ctx.restore();
+  glPoint(ctx,x1,y1,ox,oy,step,'#3b82f6','('+x1+','+y1+')');
+  glPoint(ctx,x2,y2,ox,oy,step,'#10b981','('+x2+','+y2+')');
+  document.getElementById('gl-info1').innerHTML=
+    '<b>m = ('+y2+'−'+y1+')/('+x2+'−'+x1+') = '+mf+'</b><br>'+
+    'c = '+y1+' − '+mf+'×'+x1+' = <b>'+cf+'</b><br>'+
+    'Persamaan: <b>'+glEq(mf,cf)+'</b>';
+}
+
+function glDraw2(){
+  var m1=parseFloat(document.getElementById('gl-m1').value);
+  var m2=parseFloat(document.getElementById('gl-m2').value);
+  document.getElementById('gl-vm1').textContent=m1;
+  document.getElementById('gl-vm2').textContent=m2;
+  var r=glInitCanvas('gl-c2'); if(!r) return;
+  var ctx=r.ctx,W=r.W,H=r.H, ox=W/2,oy=H/2,step=H/12;
+  glGrid(ctx,W,H,ox,oy,step);
+  glLine(ctx,m1,1,W,H,ox,oy,step,'#4f46e5',2.5);
+  glLine(ctx,m2,-1,W,H,ox,oy,step,'#ef4444',2.5);
+  ctx.font='bold 11px sans-serif';
+  ctx.fillStyle='#4f46e5'; ctx.fillText('Garis 1: y='+m1+'x+1',8,16);
+  ctx.fillStyle='#ef4444'; ctx.fillText('Garis 2: y='+m2+'x−1',8,30);
+  var tol=0.05, rel, info;
+  if(Math.abs(m1-m2)<tol){
+    rel='🔵 SEJAJAR (m₁ = m₂)';
+    info='<b>m₁ = m₂ = '+m1+'</b> → Kedua garis <b>sejajar</b>, tidak berpotongan.<br>Syarat: <b>m₁ = m₂</b>';
+  } else if(Math.abs(m1*m2+1)<tol){
+    rel='🟢 TEGAK LURUS (m₁ × m₂ = −1)';
+    info='<b>m₁ × m₂ = '+m1+' × '+m2+' = '+glFmt(m1*m2)+'</b> ≈ −1 → Kedua garis <b>tegak lurus</b>.<br>Syarat: <b>m₁ × m₂ = −1</b>';
+  } else {
+    rel='🔴 BERPOTONGAN';
+    info='m₁ ≠ m₂ dan m₁×m₂ ≠ −1 → Kedua garis <b>berpotongan</b>.<br>m₁ × m₂ = '+glFmt(m1*m2);
+  }
+  document.getElementById('gl-info2').innerHTML='<b>'+rel+'</b><br>'+info;
+}
+
+function glDraw3(){
+  var m=parseFloat(document.getElementById('gl-pm').value);
+  var x1=parseInt(document.getElementById('gl-px1').value);
+  var y1=parseInt(document.getElementById('gl-py1').value);
+  document.getElementById('gl-vpm').textContent=m;
+  document.getElementById('gl-vpx1').textContent=x1;
+  document.getElementById('gl-vpy1').textContent=y1;
+  var c=y1-m*x1, cf=glFmt(c), mf=glFmt(m);
+  document.getElementById('gl-eq3').textContent=glEq(mf,cf);
+  var r=glInitCanvas('gl-c3'); if(!r) return;
+  var ctx=r.ctx,W=r.W,H=r.H, ox=W/2,oy=H/2,step=H/12;
+  glGrid(ctx,W,H,ox,oy,step);
+  glLine(ctx,m,c,W,H,ox,oy,step,'#4f46e5',2.5);
+  glPoint(ctx,x1,y1,ox,oy,step,'#ef4444','('+x1+','+y1+')');
+  glPoint(ctx,0,cf,ox,oy,step,'#10b981','(0,'+cf+')');
+  document.getElementById('gl-info3').innerHTML=
+    '<b>Langkah 1:</b> y − '+y1+' = '+mf+'(x − '+x1+')<br>'+
+    '<b>Langkah 2:</b> y = '+mf+'x + ('+glFmt(-m*x1)+' + '+y1+')<br>'+
+    '<b>Hasil: '+glEq(mf,cf)+'</b>';
+}
+
+// Inisialisasi awal
+setTimeout(function(){ glDraw0(); }, 80);
 // Helper: deskripsi arc SVG
 function describeArc(cx, cy, r, startDeg, endDeg) {
   var start = polarToCart(cx, cy, r, startDeg);
@@ -859,22 +1164,22 @@ const DATA = {
       color: '#059669',
       bg: '#ecfdf5',
       sections: [
-        { heading: '📌 Bentuk Umum', text: 'Persamaan garis lurus: y = mx + c, di mana m = gradien (kemiringan) dan c = konstanta (titik potong sumbu y).' },
-        { heading: '📐 Gradien (m)', text: 'Gradien adalah ukuran kemiringan garis. m = (y₂-y₁)/(x₂-x₁)', example: 'Titik (1,2) dan (3,6): m = (6-2)/(3-1) = 4/2 = 2' },
-        { heading: '✏️ Menentukan Persamaan Garis', list: ['Diketahui gradien m dan titik (x₁,y₁): y - y₁ = m(x - x₁)', 'Diketahui dua titik: hitung m dulu, lalu gunakan rumus di atas'], example: 'Gradien 2, titik (1,3): y-3 = 2(x-1) → y = 2x+1' },
+        { heading: '📌 Bentuk Umum', text: 'Bentuk eksplisit persamaan garis lurus: y = mx + c, di mana m = gradien (kemiringan) dan c = konstanta (titik potong sumbu y). <br><br> Bentuk implisit: ax + by + c = 0, di mana a dan b adalah koefisien dari x dan y.' },
+        { heading: '📐 Gradien (m)', text: 'Gradien adalah ukuran kemiringan garis. <br><br> Gradien bentuk implisit adalah m = -a/b. <br><br> Gradien dari dua titik adalah m = (y₂-y₁)/(x₂-x₁)', example: 'Gradien y = 2x + 5 adalah m = 5. <br><br> Gradien dari 4x - 2y + 6 = 0 adalah m = -4/(-2) = 2. <br><br> Gradien dari titik (1,2) dan (3,6): m = (6-2)/(3-1) = 4/2 = 2' },
+        { heading: '✏️ Menentukan Persamaan Garis', list: ['Diketahui gradien m dan titik (x₁,y₁): y - y₁ = m(x - x₁)', 'Diketahui dua titik: hitung m dulu, lalu gunakan rumus di atas'], example: 'Jika diketahui gradien 2 dan titik (1,3) maka persamaan garisnya adalah y-3 = 2(x-1) → y-3 = 2x-2 → y = 2x-2+3 → y = 2x+1' },
         { heading: '🔄 Hubungan Dua Garis', list: ['Sejajar: gradien sama (m₁ = m₂)', 'Tegak lurus: m₁ × m₂ = -1'] }
       ],
       questions: [
+        { q: "Manakah yang termasuk persamaan garis lurus?", type: "mc", options:["2x+3y+4z=0","y=3x-5","x²+y²=1","y=x³+2"], answer: "y=3x-5" },
         { q: "Gradien garis y = 3x - 5 adalah ...", type: "input", answer: "3" },
-        { q: "Titik potong garis y = 2x + 4 dengan sumbu y adalah ...", type: "mc", options: ["(0,4)","(4,0)","(0,2)","(-2,0)"], answer: "(0,4)" },
+        { q: "Gradien garis 8x - 4y = 10 adalah ...", type: "mc", options: ["8","-4","2","-2"], answer: "-2" },
         { q: "Gradien garis melalui (1,2) dan (3,8) adalah ...", type: "input", answer: "3" },
         { q: "Dua garis sejajar jika ...", type: "mc", options: ["Gradien sama","Gradien berlawanan tanda","Hasil kali gradien = -1","Gradien = 0"], answer: "Gradien sama" },
         { q: "Persamaan garis dengan gradien 2 melalui titik (0,5) adalah ...", type: "mc", options: ["y=2x+5","y=5x+2","y=2x-5","y=x+5"], answer: "y=2x+5" },
-        { q: "Gradien garis yang tegak lurus y = 4x + 1 adalah ...", type: "mc", options: ["-1/4","4","-4","1/4"], answer: "-1/4" },
-        { q: "Titik potong garis y = x - 3 dengan sumbu x adalah ...", type: "mc", options: ["(3,0)","(0,-3)","(-3,0)","(0,3)"], answer: "(3,0)" },
+        { q: "Dua garis tegak lurus jika ...", type: "mc", options: ["Gradien sama","Gradien berlawanan tanda","Hasil kali gradien = -1","Gradien = 0"], answer: "Hasil kali gradien = -1" },
+        { q: "Bentuk implisit persamaan garis lurus adalah ...", type: "mc", options: ["ax + by + c = 0","y = mx + c","(x - x₁)(y₂ - y₁) = (y - y₁)(x₂ - x₁)"], answer: "ax + by + c = 0" },
         { q: "Persamaan garis melalui (2,5) dengan gradien 3 adalah y = 3x + ...", type: "input", answer: "-1" },
-        { q: "Gradien garis 2y = 6x - 4 adalah ...", type: "input", answer: "3" },
-        { q: "Garis y = -2x + 1 tegak lurus dengan garis bergradien ...", type: "mc", options: ["1/2","2","-1/2","-2"], answer: "1/2" }
+        { q: "Gradien garis melalui (0,0) dan (3,9) adalah ...", type: "input", answer: "3" }
       ]
     },
     statistika: {
@@ -1114,7 +1419,13 @@ function showMaterial() {
       skUpdate(40);
     }, 50);
   }
-
+// Ilustrasi persamaan garis lurus (materi persamaan_garis)
+if (selectedTopicKey === 'persamaan_garis') {
+  const wrap = document.createElement('div');
+  wrap.style.marginTop = '18px';
+  wrap.innerHTML = buatIlustrasiGaris();
+  content.appendChild(wrap);
+}
   showPage('material');
 }
 
